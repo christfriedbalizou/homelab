@@ -85,6 +85,13 @@ configure_office() {
     --callback-url=http://nextcloud.default.svc.cluster.local:8080
 }
 
+configure_notifications() {
+  occ background:cron
+  log "Setting notifications/setting_batchtime"
+  occ config:app:set notifications setting_batchtime --type=integer --value=1 >/dev/null
+}
+
 cd /var/www/html
 run_step "Nextcloud readiness" retry "Nextcloud readiness" occ status --exit-code
 run_step "Nextcloud Office" configure_office
+run_step "Background jobs and notification emails" configure_notifications

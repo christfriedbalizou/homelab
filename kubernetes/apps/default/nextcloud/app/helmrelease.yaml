@@ -38,15 +38,15 @@ spec:
 
     cronjob:
       enabled: true
-      curlInsecure: true
-      failedJobsHistoryLimit: 5
-      successfulJobsHistoryLimit: 2
-      securityContext:
-        runAsUser: ${PUID}
-        runAsGroup: ${PGID}
-        fsGroup: ${PGID}
-        runAsNonRoot: true
-        readOnlyRootFilesystem: true
+      type: cronjob
+      cronjob:
+        schedule: "*/5 * * * *"
+        failedJobsHistoryLimit: 5
+        successfulJobsHistoryLimit: 2
+        securityContext:
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false
+          capabilities: { drop: ["ALL"] }
 
     internalDatabase:
       enabled: false
