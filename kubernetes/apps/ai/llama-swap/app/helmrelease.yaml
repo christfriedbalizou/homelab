@@ -88,7 +88,7 @@ spec:
           app:
             image:
               repository: ghcr.io/mostlygeek/llama-swap
-              tag: v277-cpu-b12826-non-root@sha256:dd86eafe5150c716775abdd1e65869f058e2131f345c1b22ae3a6fb4b421970e
+              tag: v277-cpu-b12826-non-root@sha256:a37b883b0e415cab120e8a5d88a6708c03bbd2a9e6597b103cadc210130c7d97
             command:
               - /app/llama-swap
               - -config
