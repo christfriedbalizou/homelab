@@ -1,0 +1,6 @@
+---
+nameReference:
+  - kind: ConfigMap
+    fieldSpecs:
+      - kind: LiteLLMMCPServer
+        path: spec/workload/volumes/configMap/name

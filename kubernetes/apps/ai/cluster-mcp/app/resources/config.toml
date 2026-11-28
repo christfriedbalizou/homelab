@@ -1,0 +1,4 @@
+port = "8080"
+read_only = true
+stateless = true
+toolsets = ["core"]
