@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/core/secret_v1.json
+apiVersion: v1
+kind: Secret
+metadata:
+  name: hindsight-db
+  namespace: storage
+  labels:
+    cnpg.io/reload: "true"
+type: kubernetes.io/basic-auth
+stringData:
+  username: ENC[AES256_GCM,data:OD9PlgDDd8qB,iv:jzrZ9JSPWI7izwuadGzpARiEls8IL9H0JTcq1M7acXs=,tag:qTT1+eLZglGlf8yRUXJ2xw==,type:str]
+  password: ENC[AES256_GCM,data:01XZFApTMr6mL96aOJAceMjGhu2wGQ6UMAYAAI+1u51hF0N2bEgO4bOd4A==,iv:2wxaKOweGwlBhe//TzzLPk28NCjAL93ExzMs8f9esWI=,tag:Cv+wZ/a/0EztTIW6oaIMvA==,type:str]
+sops:
+  age:
+    - enc: |
+        -----BEGIN AGE ENCRYPTED FILE-----
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB0WndjNjVYa3BPbmgyVXZJ
+        cGlsOURkcDNKWU9ZMkV4N3ZNekhCVldiaUNNCjNwb0oyQ2kvb09oVWhtZVpkM21F
+        bytoUzd0SGU0M1VJVHNtUXl6TERjRTgKLS0tIEQ2N1AycFdSWE4zTmtQNHJyb3Z1
+        Zmg2YUhLZlUxQWJSM3JPQy92Y3I5Zk0Kw0Z1R9nmhqCsYCMZ2UqABJ3MbT9CslC5
+        F/uKkG5J0J9YftN/11WmPbPfAoDD+V/6scnpkEkkU/eHlDI7vGoOgg==
+        -----END AGE ENCRYPTED FILE-----
+      recipient: age1undkver5jqs36xk2djfjemx8hyq4zl4wkfkrq3yx36zmedmduvkqkgs0rg
+  encrypted_regex: ^(data|stringData)$
+  lastmodified: "2026-11-28T15:20:05Z"
+  mac: ENC[AES256_GCM,data:E7uYSNzy3l1z9flfCkdStzRcePv9IkTiRmx/e35eAdsBSNHSMRD3bYdFffE+Zc8TjemtcgYDGBeJpC8MkLxL8ka2uol4YzIpeJiAmHWxXvZ4LeocjQlsvdz9UtMSrUZRiuo7jXFqrjba3fvPB24C2yFFNvMwLvwkGQBinAT7oEY=,iv:9a/Q9xPhwnU/26rpSbg76ButNni5+zxzRZHGBSbMa5U=,tag:TmcS9UeI8fbQqmgcwG4n8Q==,type:str]
+  mac_only_encrypted: true
+  version: 3.13.3
