@@ -16,3 +16,4 @@ resources:
   - ./hindsight/ks.yaml
   - ./cluster-mcp/ks.yaml
   - ./observability-mcp/ks.yaml
+  - ./facefusion/ks.yaml
