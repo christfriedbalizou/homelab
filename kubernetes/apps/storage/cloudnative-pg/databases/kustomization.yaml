@@ -12,6 +12,8 @@ resources:
   - ./autobrr.yaml
   - ./forgejo.sops.yaml
   - ./forgejo.yaml
+  - ./hindsight.sops.yaml
+  - ./hindsight.yaml
   - ./immich.sops.yaml
   - ./immich.yaml
   - ./jellystat.sops.yaml
