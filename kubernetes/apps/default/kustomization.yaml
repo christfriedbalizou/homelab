@@ -12,6 +12,7 @@ resources:
   - ./paperless/ks.yaml
   - ./autotranslate/ks.yaml
   - ./mazanoke/ks.yaml
+  - ./facefusion/ks.yaml
   - ./actual/ks.yaml
   - ./mealie/ks.yaml
   - ./thelounge/ks.yaml
