@@ -11,3 +11,4 @@ spec:
   maxParallelRequests: 16
   proxyRef: litellm
   secretName: hermes-litellm
+  teamID: hermes

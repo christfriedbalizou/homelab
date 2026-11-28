@@ -1,0 +1,5 @@
+{
+  "mode": "local_external",
+  "api_url": "http://hindsight.ai.svc.cluster.local:8888",
+  "bank_id": "home"
+}
