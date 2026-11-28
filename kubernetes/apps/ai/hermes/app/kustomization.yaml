@@ -6,7 +6,6 @@ namespace: ai
 resources:
   - ./secret.sops.yaml
   - ./litellmvirtualkey.yaml
-  - ./ciliumnetworkpolicy.yaml
   - ./securitypolicy.yaml
   - ./helmrelease.yaml
 configMapGenerator:

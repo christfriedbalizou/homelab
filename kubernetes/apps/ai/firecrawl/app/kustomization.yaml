@@ -5,6 +5,5 @@ kind: Kustomization
 namespace: ai
 resources:
   - ./secret.sops.yaml
-  - ./ciliumnetworkpolicy.yaml
   - ./securitypolicy.yaml
   - ./helmrelease.yaml
