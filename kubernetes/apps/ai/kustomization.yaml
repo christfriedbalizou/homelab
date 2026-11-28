@@ -6,7 +6,6 @@ namespace: ai
 components:
   - ../../components/common
 resources:
-  - ./llama-cpp/ks.yaml
   - ./llama-swap/ks.yaml
   - ./litellm-operator/ks.yaml
   - ./litellm/ks.yaml
