@@ -1,0 +1,14 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/litellm.home-operations.com/litellmvirtualkey_v1alpha1.json
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMVirtualKey
+metadata:
+  name: n8n
+spec:
+  keyAlias: n8n-managed
+  models:
+    - qwen3-local-fast
+    - qwen3-1.7b-q8-local
+  proxyRef: litellm
+  proxyNamespace: ai
+  secretName: n8n-litellm

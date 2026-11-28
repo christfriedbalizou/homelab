@@ -6,5 +6,6 @@ namespace: ai
 resources:
   - ./secret.sops.yaml
   - ./litellmproxy.yaml
+  - ./litellmvirtualkey.yaml
   - ./servicemonitor.yaml
   - ./models

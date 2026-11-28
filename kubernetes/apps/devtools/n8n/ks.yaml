@@ -42,3 +42,5 @@ spec:
   dependsOn:
     - name: cloudnative-pg-databases
       namespace: storage
+    - name: litellm
+      namespace: ai
