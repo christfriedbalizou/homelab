@@ -8,7 +8,7 @@ spec:
   modelName: qwen3-1.7b-q8-local
   params:
     model: openai/qwen3-1.7b-q8-local
-    apiBase: http://llama-cpp-qwen3-1-7b-q8.ai.svc.cluster.local:8080/v1
+    apiBase: http://llama-swap.ai.svc.cluster.local:8080/v1
     apiKey: sk-local-no-auth
   info:
     maxTokens: 4096
