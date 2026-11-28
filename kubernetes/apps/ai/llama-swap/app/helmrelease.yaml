@@ -1,0 +1,145 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: llama-swap
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      strategy: rollback
+      retries: 3
+  values:
+    controllers:
+      llama-swap:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        strategy: Recreate
+        pod:
+          automountServiceAccountToken: false
+          enableServiceLinks: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            fsGroup: 10001
+            fsGroupChangePolicy: OnRootMismatch
+            seccompProfile:
+              type: RuntimeDefault
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                  - matchExpressions:
+                      - key: kubernetes.io/hostname
+                        operator: In
+                        values:
+                          - k8s-6
+                          - k8s-7
+        initContainers:
+          download:
+            image:
+              repository: docker.io/curlimages/curl
+              tag: 8.23.0@sha256:3fb7e13e5d179a845c97d78204f3f1064d1907037f26a3ebf91710571151fd93
+            command:
+              - /bin/sh
+              - -c
+              - |
+                set -eu
+                echo "$MODELS" | while read -r file sha url; do
+                  [ -n "$file" ] || continue
+                  dest="/models/$file"
+                  part="$dest.part"
+                  verified() { echo "$sha  $1" | sha256sum -c -s -; }
+                  [ -f "$dest" ] && continue
+                  if [ -f "$part" ] && verified "$part"; then mv "$part" "$dest"; continue; fi
+                  curl -fL --retry 5 --retry-all-errors --retry-delay 10 -C - --no-progress-meter -o "$part" "$url"
+                  if ! verified "$part"; then rm -f "$part"; echo "checksum mismatch for $file" >&2; exit 1; fi
+                  mv "$part" "$dest"
+                done
+            env:
+              MODELS: |
+                Qwen3-1.7B-Q8_0.gguf 061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/resolve/90862c4b9d2787eaed51d12237eafdfe7c5f6077/Qwen3-1.7B-Q8_0.gguf
+                translategemma-4b-it.Q4_K_M.gguf 81200d03e843d2ec1ece6eeafe7d13cb6e5211e1fcd336ade55790b683a08330 https://huggingface.co/mradermacher/translategemma-4b-it-GGUF/resolve/d37868f759d2f817a43d28dd80cf9f982ffa62fd/translategemma-4b-it.Q4_K_M.gguf
+                Qwen3.5-0.8B-Q4_K_M.gguf bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517 https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/6ab461498e2023f6e3c1baea90a8f0fe38ab64d0/Qwen3.5-0.8B-Q4_K_M.gguf
+                granite-4.0-h-tiny-Q4_K_M.gguf 5a38b08c441ae1adbafb1d2b8a7167e0d48734d83af68b268cefea1eec553dcd https://huggingface.co/ibm-granite/granite-4.0-h-tiny-GGUF/resolve/240a43d5efe7bdcfa4205b0019bb95e4cc6e5315/granite-4.0-h-tiny-Q4_K_M.gguf
+                gemma-4-E2B-it-Q4_K_M.gguf 740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8 https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/resolve/0314792d7f1f7e229411f620751375812bb9faf2/gemma-4-E2B-it-Q4_K_M.gguf
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
+              limits:
+                memory: 256Mi
+            securityContext: &securityContext
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                  - ALL
+        containers:
+          app:
+            image:
+              repository: ghcr.io/mostlygeek/llama-swap
+              tag: v277-cpu-b12826-non-root@sha256:dd86eafe5150c716775abdd1e65869f058e2131f345c1b22ae3a6fb4b421970e
+            command:
+              - /app/llama-swap
+              - -config
+              - /config/config.yaml
+              - -listen
+              - 0.0.0.0:8080
+            probes:
+              liveness: &probe
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /health
+                    port: 8080
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 6
+              readiness: *probe
+            resources:
+              requests:
+                cpu: "2"
+                memory: 2Gi
+              limits:
+                memory: 30Gi
+            securityContext: *securityContext
+    service:
+      app:
+        controller: llama-swap
+        ports:
+          http:
+            port: 8080
+    persistence:
+      models:
+        type: persistentVolumeClaim
+        storageClass: openebs-hostpath
+        accessMode: ReadWriteOnce
+        size: 20Gi
+        advancedMounts:
+          llama-swap:
+            download:
+              - path: /models
+            app:
+              - path: /models
+                readOnly: true
+      config:
+        type: configMap
+        name: llama-swap-config
+        globalMounts:
+          - path: /config
+            readOnly: true
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp

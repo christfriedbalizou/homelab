@@ -1,0 +1,41 @@
+healthCheckTimeout: 300
+logLevel: info
+logToStdout: proxy
+startPort: 10001
+globalTTL: 900
+
+macros:
+  "server": >-
+    llama-server --host 127.0.0.1 --port ${PORT}
+
+models:
+  "qwen3-1.7b-q8-local":
+    cmd: >-
+      ${server} --model /models/Qwen3-1.7B-Q8_0.gguf --alias qwen3-1.7b-q8-local --load-mode none --ctx-size 4096 --parallel 1 --batch-size 512 --ubatch-size 512 --jinja --cont-batching --cache-ram 256 --threads 4 --threads-batch 8 --metrics
+  "translategemma-4b-q4-local":
+    cmd: >-
+      ${server} --model /models/translategemma-4b-it.Q4_K_M.gguf --alias translategemma-4b-q4-local --load-mode none --ctx-size 4096 --parallel 1 --batch-size 512 --ubatch-size 512 --jinja --cont-batching --cache-ram 256 --threads 4 --threads-batch 8 --metrics
+  "qwen3.5-0.8b-q4-local":
+    cmd: >-
+      ${server} --model /models/Qwen3.5-0.8B-Q4_K_M.gguf --alias qwen3.5-0.8b-q4-local --load-mode none --ctx-size 65536 --parallel 1 --batch-size 2048 --ubatch-size 512 --cache-reuse 256 --cache-ram 1024 --ctx-checkpoints 8 --jinja --cont-batching --threads 8 --threads-batch 16 --metrics
+  "granite-4.0-h-tiny-q4-local":
+    cmd: >-
+      ${server} --model /models/granite-4.0-h-tiny-Q4_K_M.gguf --alias granite-4.0-h-tiny-q4-local --load-mode none --ctx-size 65536 --parallel 1 --batch-size 2048 --ubatch-size 512 --cache-reuse 256 --cache-ram 2048 --ctx-checkpoints 8 --jinja --cont-batching --threads 8 --threads-batch 16 --metrics
+  "gemma4-e2b-q4-local":
+    cmd: >-
+      ${server} --model /models/gemma-4-E2B-it-Q4_K_M.gguf --alias gemma4-e2b-q4-local --load-mode none --ctx-size 65536 --parallel 1 --batch-size 2048 --ubatch-size 512 --cache-reuse 256 --cache-ram 1024 --ctx-checkpoints 8 --jinja --cont-batching --threads 8 --threads-batch 16 --metrics
+
+routing:
+  router:
+    use: group
+    settings:
+      groups:
+        "local":
+          swap: false
+          exclusive: false
+          members:
+            - "qwen3-1.7b-q8-local"
+            - "translategemma-4b-q4-local"
+            - "qwen3.5-0.8b-q4-local"
+            - "granite-4.0-h-tiny-q4-local"
+            - "gemma4-e2b-q4-local"
