@@ -29,6 +29,3 @@ spec:
         memory: 128Mi
       limits:
         memory: 256Mi
-    image:
-      tag: 0.0.19
-      digest: sha256:df6920c34427c68673722f63260b9b1f31fd8fdea3e1cd5c0289d2a98c9dba11
