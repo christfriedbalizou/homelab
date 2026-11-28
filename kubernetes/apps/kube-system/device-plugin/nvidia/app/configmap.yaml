@@ -9,10 +9,3 @@ data:
     version: v1
     flags:
       migStrategy: none
-    sharing:
-      timeSlicing:
-        renameByDefault: true
-        failRequestsGreaterThanOne: true
-        resources:
-          - name: nvidia.com/gpu
-            replicas: 3

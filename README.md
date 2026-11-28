@@ -45,7 +45,7 @@ Most of my infrastructure and workloads are self-hosted, but I rely on the cloud
 ### Accelerators
 
 - **NVIDIA GeForce RTX 3050** (1): 6GB GDDR6 GPU exposed through the Talos
-  NVIDIA extensions and consumed in Kubernetes as `nvidia.com/gpu.shared`.
+  NVIDIA extensions and consumed whole by Jellyfin as `nvidia.com/gpu`.
 - **Google Coral TPU** (1): USB Edge TPU exposed through the Talos
   `gasket-driver` extension and consumed in Kubernetes as `squat.ai/coral`.
 - **Intel iGPU**: enabled on Talos nodes with the `i915`, `intel-ucode`, and

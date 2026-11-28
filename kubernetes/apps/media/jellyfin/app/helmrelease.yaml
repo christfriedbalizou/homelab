@@ -58,7 +58,7 @@ spec:
                 memory: 5Gi
               limits:
                 memory: 16Gi
-                "nvidia.com/gpu.shared": 1
+                nvidia.com/gpu: 1
     service:
       app:
         controller: jellyfin
