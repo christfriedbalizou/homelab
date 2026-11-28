@@ -13,3 +13,6 @@ resources:
   - ./context7-mcp/ks.yaml
   - ./firecrawl/ks.yaml
   - ./hermes/ks.yaml
+  - ./hindsight/ks.yaml
+  - ./cluster-mcp/ks.yaml
+  - ./observability-mcp/ks.yaml
