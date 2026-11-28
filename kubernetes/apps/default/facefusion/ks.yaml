@@ -8,11 +8,12 @@ metadata:
 spec:
   components:
     - ../../../../components/ext-auth
+    - ../../../../components/gatus/protected
     - ../../../../components/persistence/openebs-pvc
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
-  path: ./kubernetes/apps/ai/facefusion/app
+  path: ./kubernetes/apps/default/facefusion/app
   postBuild:
     substituteFrom:
       - name: cluster-secrets
@@ -20,7 +21,7 @@ spec:
     substitute:
       APP: *app
       OPENEBS_CAPACITY: 30Gi
-  targetNamespace: ai
+  targetNamespace: default
   prune: true
   wait: false
   interval: 30m
