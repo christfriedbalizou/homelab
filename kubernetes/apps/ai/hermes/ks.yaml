@@ -38,6 +38,8 @@ spec:
       namespace: ai
     - name: authelia
       namespace: identity
+    - name: hindsight
+      namespace: ai
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease

@@ -5,6 +5,7 @@ kind: Kustomization
 namespace: ai
 resources:
   - ./secret.sops.yaml
+  - ./litellmteam.yaml
   - ./litellmvirtualkey.yaml
   - ./securitypolicy.yaml
   - ./helmrelease.yaml
@@ -12,5 +13,6 @@ configMapGenerator:
   - name: hermes-config
     files:
       - ./resources/config.yaml
+      - ./resources/hindsight.json
 generatorOptions:
   disableNameSuffixHash: true

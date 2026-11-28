@@ -88,6 +88,54 @@ spec:
               limits:
                 memory: 1Gi
             securityContext: *securityContext
+          hindsight-plugin:
+            image: *image
+            command:
+              - /bin/sh
+              - -c
+              - >-
+                set -e;
+                [ -d /opt/data/plugins/hindsight ] ||
+                hermes plugins install hindsight --ref 0aca9f80ec87237756c445ac27bf9e5affdc67fe --yes-deps --enable;
+                mkdir -p /opt/data/hindsight;
+                cp /etc/hermes/hindsight.json /opt/data/hindsight/config.json
+            env:
+              HOME: /opt/data
+              HERMES_HOME: /opt/data
+              PATH: /opt/hermes/bin:/opt/hermes/.venv/bin:/opt/data/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+            resources:
+              requests:
+                cpu: 10m
+              limits:
+                memory: 1Gi
+            securityContext: *securityContext
+          refresh-dependencies:
+            image: *image
+            command:
+              - /opt/hermes/.venv/bin/python
+              - -c
+              - |
+                from pathlib import Path
+                from hermes_cli.runtime_state import collect_generations
+                from pm.environments import install_state_dir
+                from pm.recovery import refresh_dependencies
+                from pm.runtime import collect_runtime_generations
+                root = Path("/opt/hermes")
+                result = refresh_dependencies(root)
+                print("dependency environment:", result)
+                if result == "fallback":
+                    raise SystemExit(1)
+                collect_generations(root)
+                collect_runtime_generations(install_state_dir(root) / "pm-runtime")
+            env:
+              HERMES_HOME: /opt/data
+              HOME: /opt/data
+            resources:
+              requests:
+                cpu: 10m
+              limits:
+                memory: 512Mi
+            securityContext: *securityContext
         containers:
           app:
             image: *image
@@ -108,6 +156,11 @@ spec:
               HERMES_DISABLE_LAZY_INSTALLS: "true"
               HERMES_HOME: /opt/data
               HERMES_WRITE_SAFE_ROOT: /opt/data
+              HINDSIGHT_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: hindsight
+                    key: HINDSIGHT_API_TENANT_API_KEY
               HOME: /opt/data
               LITELLM_API_KEY:
                 valueFrom:
