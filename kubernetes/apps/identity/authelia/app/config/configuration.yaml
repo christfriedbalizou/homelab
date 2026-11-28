@@ -70,6 +70,7 @@ access_control:
         - hermes.${SECRET_DOMAIN}
         - hermes-dash.${SECRET_DOMAIN}
         - hindsight.${SECRET_DOMAIN}
+        - facefusion.${SECRET_DOMAIN}
       policy: two_factor
       subject:
         - ["group:admin"]
@@ -80,6 +81,7 @@ access_control:
         - hermes.${SECRET_DOMAIN}
         - hermes-dash.${SECRET_DOMAIN}
         - hindsight.${SECRET_DOMAIN}
+        - facefusion.${SECRET_DOMAIN}
       policy: deny
 
     - domain:
