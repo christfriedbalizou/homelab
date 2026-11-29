@@ -98,6 +98,11 @@ spec:
                 [ -d /opt/data/plugins/hindsight ] ||
                 hermes plugins install hindsight --ref 0aca9f80ec87237756c445ac27bf9e5affdc67fe --yes-deps --enable ||
                 echo "hindsight plugin not installed; Hermes starts without long-term memory" >&2;
+                if [ -d /opt/data/plugins/hindsight ] &&
+                ! hermes plugins show hindsight 2>/dev/null | grep -q '^Status: enabled'; then
+                hermes plugins enable hindsight --no-allow-tool-override ||
+                echo "hindsight plugin not enabled; Hermes starts without long-term memory" >&2;
+                fi;
                 mkdir -p /opt/data/hindsight;
                 cp /etc/hermes/hindsight.json /opt/data/hindsight/config.json
             env:
