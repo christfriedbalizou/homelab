@@ -135,7 +135,7 @@ spec:
               requests:
                 cpu: 10m
               limits:
-                memory: 512Mi
+                memory: 2Gi
             securityContext: *securityContext
         containers:
           app:
