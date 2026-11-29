@@ -97,6 +97,14 @@ spec:
       value: https://auth.${SECRET_DOMAIN}/api/oidc/userinfo
     - name: GENERIC_SCOPE
       value: openid email profile
+  livenessProbe:
+    httpGet:
+      path: /health/liveliness
+      port: 4000
+    initialDelaySeconds: 10
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 12
   resources:
     requests:
       cpu: 100m
