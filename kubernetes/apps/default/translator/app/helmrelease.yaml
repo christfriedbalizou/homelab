@@ -84,6 +84,7 @@ spec:
               INGESTION__RETENTION_DAYS: "90"
               TRANSLATION__MASTER_KEY_FILE: /run/secrets/provider-master-key
               TRANSLATION__ALLOWED_PROVIDER_BASE_URLS: '["http://litellm.ai.svc.cluster.local:4000/v1"]'
+              TRANSLATION__PROVIDERS: '[{"id":"6ffb478e-2ec6-418a-bce8-2ec7f406d73b","configuration":{"kind":"local","enabled":true,"user_selectable":false,"disable_reasoning":false,"base_url":"http://litellm.ai.svc.cluster.local:4000/v1","model":"translategemma-4b-q4-local","prompt_profile":"auto","concurrency":1,"connect_timeout_seconds":5.0,"read_timeout_seconds":180.0,"overall_timeout_seconds":300.0,"max_attempts":2,"max_text_bytes":65536,"max_response_bytes":262144},"api_key_file":"/run/litellm/key"},{"id":"81770d82-3f07-57c8-9f46-75cdb4716c7f","configuration":{"kind":"local","enabled":true,"user_selectable":true,"disable_reasoning":true,"base_url":"http://litellm.ai.svc.cluster.local:4000/v1","model":"qwen3-1.7b-q8-local","prompt_profile":"auto","concurrency":1,"connect_timeout_seconds":5.0,"read_timeout_seconds":600.0,"overall_timeout_seconds":900.0,"max_attempts":2,"max_text_bytes":65536,"max_response_bytes":262144},"api_key_file":"/run/litellm/key"},{"id":"0165878e-54e7-5d03-9ca2-e5b33d2d4231","configuration":{"kind":"local","enabled":true,"user_selectable":true,"disable_reasoning":true,"base_url":"http://litellm.ai.svc.cluster.local:4000/v1","model":"gemma4-e2b-q4-local","prompt_profile":"auto","concurrency":1,"connect_timeout_seconds":5.0,"read_timeout_seconds":600.0,"overall_timeout_seconds":900.0,"max_attempts":2,"max_text_bytes":65536,"max_response_bytes":262144},"api_key_file":"/run/litellm/key"},{"id":"2f39915d-89c5-526f-9b4e-643cd08d3347","configuration":{"kind":"local","enabled":true,"user_selectable":true,"disable_reasoning":true,"base_url":"http://litellm.ai.svc.cluster.local:4000/v1","model":"granite-4.0-h-tiny-q4-local","prompt_profile":"auto","concurrency":1,"connect_timeout_seconds":5.0,"read_timeout_seconds":600.0,"overall_timeout_seconds":900.0,"max_attempts":2,"max_text_bytes":65536,"max_response_bytes":262144},"api_key_file":"/run/litellm/key"},{"id":"c9d1d5e3-64f7-54e0-b9a2-ba81214753e9","configuration":{"kind":"local","enabled":true,"user_selectable":true,"disable_reasoning":true,"base_url":"http://litellm.ai.svc.cluster.local:4000/v1","model":"qwen3.5-0.8b-q4-local","prompt_profile":"auto","concurrency":1,"connect_timeout_seconds":5.0,"read_timeout_seconds":600.0,"overall_timeout_seconds":900.0,"max_attempts":2,"max_text_bytes":65536,"max_response_bytes":262144},"api_key_file":"/run/litellm/key"}]'
               TRANSLATION__ASSETS_DIRECTORY: /release/assets
               TRANSLATION__ASSETS_MANIFEST: /release/assets/manifest.json
               TRANSLATION__OCR__ENABLED: "true"
@@ -207,6 +208,13 @@ spec:
         defaultMode: 0440
         globalMounts:
           - path: /run/secrets
+            readOnly: true
+      litellm-key:
+        type: secret
+        name: translator-litellm
+        defaultMode: 0440
+        globalMounts:
+          - path: /run/litellm
             readOnly: true
       tmp:
         type: emptyDir
