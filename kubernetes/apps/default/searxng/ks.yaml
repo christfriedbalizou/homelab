@@ -8,6 +8,7 @@ metadata:
 spec:
   components:
     - ../../../../components/ext-auth
+    - ../../../../components/gatus/protected
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
@@ -37,6 +38,7 @@ spec:
         kind: Secret
     substitute:
       APP: searxng
+      GATUS_HOST: search
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease

@@ -65,6 +65,12 @@ access_control:
         - 192.168.0.0/16
   rules:
     - domain:
+        - "*.${SECRET_DOMAIN}"
+      policy: bypass
+      resources:
+        - '^/__gatus/${GATUS_AUTHELIA_APIKEY}(/.*)?$'
+
+    - domain:
         - search.${SECRET_DOMAIN}
         - vlogs.${SECRET_DOMAIN}
         - hermes.${SECRET_DOMAIN}
@@ -83,12 +89,6 @@ access_control:
         - hindsight.${SECRET_DOMAIN}
         - facefusion.${SECRET_DOMAIN}
       policy: deny
-
-    - domain:
-        - "*.${SECRET_DOMAIN}"
-      policy: bypass
-      resources:
-        - '^/__gatus/${GATUS_AUTHELIA_APIKEY}(/.*)?$'
 
     - domain: kubernetes.${SECRET_DOMAIN}
       policy: two_factor

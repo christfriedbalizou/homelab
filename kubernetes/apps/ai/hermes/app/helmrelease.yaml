@@ -230,6 +230,12 @@ spec:
 
     route:
       webapp:
+        annotations:
+          gatus.home-operations.com/endpoint: |-
+            url: "https://hermes.${SECRET_DOMAIN}/__gatus/${GATUS_AUTHELIA_APIKEY}"
+            conditions:
+              - "[STATUS] != 302"
+              - "[STATUS] < 500"
         hostnames:
           - hermes.${SECRET_DOMAIN}
         parentRefs:
@@ -242,6 +248,12 @@ spec:
             timeouts:
               request: 0s
       dashboard:
+        annotations:
+          gatus.home-operations.com/endpoint: |-
+            url: "https://hermes-dash.${SECRET_DOMAIN}/__gatus/${GATUS_AUTHELIA_APIKEY}"
+            conditions:
+              - "[STATUS] != 302"
+              - "[STATUS] < 500"
         hostnames:
           - hermes-dash.${SECRET_DOMAIN}
         parentRefs:

@@ -9,6 +9,7 @@ spec:
     - ../../../../components/zeroscaler
     - ../../../../components/persistence/jericho-nfs
     - ../../../../components/ext-auth
+    - ../../../../components/gatus/protected
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
@@ -23,6 +24,7 @@ spec:
         kind: Secret
     substitute:
       APP: zigbee2mqtt
+      GATUS_HOST: zigbee
       JERICHO_PATH: /volume1/apps/home-automation
   targetNamespace: home-automation
   dependsOn:
