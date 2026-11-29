@@ -61,6 +61,14 @@ spec:
               url: "https://hermes.${SECRET_DOMAIN}"
               icon: "mdi:robot"
               info: "Hermes agent — admin access with 2FA"
+            - name: Hermes Dashboard
+              url: "https://hermes-dash.${SECRET_DOMAIN}"
+              icon: "mdi:view-dashboard"
+              info: "Hermes administration"
+            - name: Hindsight
+              url: "https://hindsight.${SECRET_DOMAIN}"
+              icon: "mdi:head-lightbulb"
+              info: "Shared agent memory"
         - group: Authentication
           apps:
             - name: Authelia
@@ -69,11 +77,6 @@ spec:
             - name: LDAP Admin
               url: "https://lldap.${SECRET_DOMAIN}"
               icon: "mdi:dictionary"
-        - group: Cameras
-          apps:
-            - name: Entrance
-              url: "https://entrance-camera.${SECRET_DOMAIN}"
-              icon: "mdi:camera"
         - group: Family
           apps:
             - name: Translator
@@ -165,6 +168,9 @@ spec:
             - name: Prometheus
               url: "https://prometheus.${SECRET_DOMAIN}"
               icon: "cbi:prometheusio"
+            - name: VictoriaLogs
+              url: "https://vlogs.${SECRET_DOMAIN}"
+              icon: "mdi:text-box-search-outline"
         - group: Network
           apps:
             - name: adguard
@@ -193,13 +199,12 @@ spec:
             - name: syncthing
               url: "https://syncthing.${SECRET_DOMAIN}"
               icon: "simple-icons:syncthing"
-        - group: System
-          apps:
-            - name: Kubernetes Dashboard
-              url: "https://kubernetes.${SECRET_DOMAIN}"
-              icon: "mdi:kubernetes"
         - group: Tools
           apps:
+            - name: FaceFusion
+              url: "https://facefusion.${SECRET_DOMAIN}"
+              icon: "mdi:face-recognition"
+              info: "Face swap for family videos"
             - name: Forgejo
               url: "https://git.${SECRET_DOMAIN}"
               icon: "simple-icons:forgejo"
