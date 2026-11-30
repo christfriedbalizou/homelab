@@ -11,5 +11,6 @@ configMapGenerator:
   - name: nextcloud-startup-hooks
     files:
       - before-starting.sh=./resources/before-starting.sh
+      - post-upgrade.sh=./resources/post-upgrade.sh
 generatorOptions:
   disableNameSuffixHash: true
