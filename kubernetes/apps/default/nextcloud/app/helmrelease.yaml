@@ -103,6 +103,11 @@ spec:
       extraEnv:
         - name: REDIS_HOST
           value: dragonfly.storage.svc.cluster.local
+        - name: NC_serverid
+          valueFrom:
+            secretKeyRef:
+              name: *secret
+              key: SERVER_ID
         - name: OIDC_CLIENT_ID
           value: *app
         - name: OIDC_CLIENT_SECRET
@@ -152,7 +157,6 @@ spec:
           post_max_size = 1G
           max_input_time = 3600
           max_execution_time = 3600
-          default_phone_region = ${TIMEZONE}
 
       configs:
         redis.config.php: |-
@@ -179,6 +183,7 @@ spec:
               0 => 'HTTP_X_FORWARDED_FOR',
             ),
             'overwrite.cli.url' => 'https://nextcloud.${SECRET_DOMAIN}',
+            'default_phone_region' => '${REGION}',
             // Collabora's internal callbacks use HTTP; public and CLI URLs remain HTTPS.
             'overwriteprotocol' => ($_SERVER['HTTP_HOST'] ?? '') === 'nextcloud.default.svc.cluster.local:8080' ? 'http' : 'https',
             'quota_include_external_storage' => 'false',
