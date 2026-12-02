@@ -23,11 +23,7 @@ spec:
   values:
     controllers:
       recyclarr:
-        type: cronjob
-        cronjob:
-          schedule: "@daily"
-          successfulJobsHistory: 1
-          failedJobsHistory: 1
+        strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
         pod:
@@ -37,47 +33,97 @@ spec:
             runAsGroup: 568
             fsGroup: 568
             fsGroupChangePolicy: OnRootMismatch
+            seccompProfile: {type: RuntimeDefault}
         containers:
           app:
             image:
               repository: ghcr.io/recyclarr/recyclarr
-              tag: 8.8.1@sha256:3e9c41b9ec29bbf65fe846864058730d321a21f7695d8c0d9437b73e34d50ad9
+              tag: 9.0.0@sha256:4973d11b18b5ef09fb226f4161eecb16434ff7e6b43c56d50fceb52fb22c66c7
             env:
-              COMPlus_EnableDiagnostics: "0"
-              GIT_CONFIG_COUNT: "1"
-              GIT_CONFIG_KEY_0: safe.directory
-              GIT_CONFIG_VALUE_0: /config/resources/*
-            args:
-              - sync
+              TZ: ${TIMEZONE}
+              RECYCLARR_STATE_DIR: /state
+              RECYCLARR_DATA_DIR: /data
             envFrom:
               - secretRef:
                   name: cluster-media-secrets
+              - secretRef:
+                  name: recyclarr-secret
+            probes:
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /livez
+                    port: &management 7983
+                  periodSeconds: 10
+                  timeoutSeconds: 2
+                  failureThreshold: 60
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /livez
+                    port: *management
+                  periodSeconds: 30
+                  timeoutSeconds: 2
+                  failureThreshold: 3
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /readyz
+                    port: *management
+                  periodSeconds: 30
+                  timeoutSeconds: 2
+                  failureThreshold: 3
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
               capabilities: {drop: ["ALL"]}
             resources:
               requests:
-                cpu: 10m
-                memory: 100M
+                cpu: 50m
+                memory: 256Mi
               limits:
-                memory: 200M
+                memory: 512Mi
     service:
-      main:
+      app:
         controller: recyclarr
-        enabled: false
+        ports:
+          http:
+            port: 7982
+          management:
+            port: *management
+    serviceMonitor:
+      app:
+        serviceName: recyclarr
+        endpoints:
+          - port: management
+            scheme: http
+            path: /metrics
+            interval: 1m
+            scrapeTimeout: 10s
     persistence:
-      recyclarr:
-        enabled: true
+      config:
         type: configMap
         name: recyclarr-configmap
         globalMounts:
-          - path: /config/recyclarr.yml
-            subPath: recyclarr.yaml
-            readOnly: true
-      config:
-        enabled: true
-        existingClaim: recyclarr-jericho
-        globalMounts:
           - path: /config
-            subPath: recyclarr
+            readOnly: true
+      state:
+        existingClaim: recyclarr-openebs
+        globalMounts:
+          - path: /state
+      data:
+        type: emptyDir
+        sizeLimit: 512Mi
+        globalMounts:
+          - path: /data
+      tmp:
+        type: emptyDir
+        sizeLimit: 64Mi
+        globalMounts:
+          - path: /tmp
