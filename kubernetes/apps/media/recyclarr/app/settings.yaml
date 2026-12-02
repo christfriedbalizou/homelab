@@ -1,0 +1,5 @@
+---
+server:
+  schedule:
+    enabled: true
+    cron: "@daily"

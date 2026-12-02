@@ -6,7 +6,7 @@ metadata:
   namespace: flux-system
 spec:
   components:
-    - ../../../../components/persistence/jericho-nfs
+    - ../../../../components/persistence/openebs-pvc
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
@@ -21,7 +21,7 @@ spec:
         kind: Secret
     substitute:
       APP: recyclarr
-      JERICHO_PATH: /volume1/apps/media
+      OPENEBS_CAPACITY: 1Gi
   targetNamespace: media
   prune: true
   sourceRef:
