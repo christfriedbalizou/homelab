@@ -32,6 +32,8 @@ spec:
               recyclarr_sync_job_duration_seconds_count{recyclarr_sync_job_status="succeeded"}
               unless recyclarr_sync_job_duration_seconds_count{recyclarr_sync_job_status="succeeded"} offset 26h
             )
+            and on ()
+            sum(count_over_time(up{namespace="media", service="recyclarr"}[26h])) > 1500
           for: 1h
           annotations:
             summary: >-
