@@ -43,9 +43,9 @@
   },
   packageRules: [
     {
-      description: "Review the VPN gateway and mousehole images before merge",
+      description: "Review the VPN gateway image before merge",
       matchDatasources: ["docker"],
-      matchPackageNames: ["ghcr.io/angelnu/pod-gateway", "docker.io/tmmrtn/mousehole"],
+      matchPackageNames: ["ghcr.io/angelnu/pod-gateway"],
       automerge: false,
     },
     {

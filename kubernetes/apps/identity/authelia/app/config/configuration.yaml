@@ -101,7 +101,6 @@ access_control:
     - domain:
         - torrent.${SECRET_DOMAIN}
         - qui.${SECRET_DOMAIN}
-        - mousehole.${SECRET_DOMAIN}
       policy: two_factor
       subject:
         - ["group:admin"]
@@ -109,7 +108,6 @@ access_control:
     - domain:
         - torrent.${SECRET_DOMAIN}
         - qui.${SECRET_DOMAIN}
-        - mousehole.${SECRET_DOMAIN}
       policy: deny
 
     - domain: kromgo.${SECRET_DOMAIN}
