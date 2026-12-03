@@ -42,3 +42,5 @@ resources:
   - ./vaultwarden.yaml
   - ./translator.sops.yaml
   - ./translator.yaml
+  - ./qui.sops.yaml
+  - ./qui.yaml
