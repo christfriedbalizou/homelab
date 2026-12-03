@@ -19,6 +19,7 @@ resources:
   - ./recyclarr/ks.yaml
   - ./jellystat/ks.yaml
   - ./torrent/ks.yaml
+  - ./qui/ks.yaml
   - ./tqm/ks.yaml
   - ./bazarr/ks.yaml
   - ./deduparr/ks.yaml
