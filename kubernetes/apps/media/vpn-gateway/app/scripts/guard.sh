@@ -14,8 +14,12 @@ iptables -C INPUT -j POD_GATEWAY_GUARD 2>/dev/null || iptables -I INPUT 1 -j POD
 iptables -A POD_GATEWAY_GUARD -p udp --dport "$VXLAN_PORT" -s "$gw" -j RETURN
 iptables -A POD_GATEWAY_GUARD -p udp --dport "$VXLAN_PORT" -j DROP
 
-iptables -N POD_GATEWAY_LAN 2>/dev/null || iptables -F POD_GATEWAY_LAN
-iptables -C OUTPUT -j POD_GATEWAY_LAN 2>/dev/null || iptables -I OUTPUT 1 -j POD_GATEWAY_LAN
-iptables -A POD_GATEWAY_LAN -d "$LAN_CIDR" -m conntrack --ctstate NEW -j REJECT
+iptables -N POD_GATEWAY_EGRESS 2>/dev/null || iptables -F POD_GATEWAY_EGRESS
+iptables -C OUTPUT -o eth0 -j POD_GATEWAY_EGRESS 2>/dev/null || iptables -I OUTPUT 1 -o eth0 -j POD_GATEWAY_EGRESS
+iptables -A POD_GATEWAY_EGRESS -m conntrack --ctstate ESTABLISHED,RELATED -j RETURN
+for cidr in $DIRECT_CIDRS; do
+  iptables -A POD_GATEWAY_EGRESS -d "$cidr" -j RETURN
+done
+iptables -A POD_GATEWAY_EGRESS -j REJECT
 
-echo "guard: vxlan only from the gateway, new connections to the LAN rejected"
+echo "guard: vxlan only from the gateway, eth0 limited to cluster traffic and replies"
