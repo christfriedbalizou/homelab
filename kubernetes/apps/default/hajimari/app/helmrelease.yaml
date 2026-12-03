@@ -136,9 +136,6 @@ spec:
             - name: prowlarr
               url: "https://prowlarr.${SECRET_DOMAIN}"
               icon: "mdi:movie-search"
-            - name: QBittorrent
-              url: "https://torrent.${SECRET_DOMAIN}"
-              icon: "arcticons:utorrent"
             - name: qui
               url: "https://qui.${SECRET_DOMAIN}"
               icon: "mdi:view-dashboard-outline"

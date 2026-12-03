@@ -99,14 +99,12 @@ access_control:
       policy: deny
 
     - domain:
-        - torrent.${SECRET_DOMAIN}
         - qui.${SECRET_DOMAIN}
       policy: two_factor
       subject:
         - ["group:admin"]
 
     - domain:
-        - torrent.${SECRET_DOMAIN}
         - qui.${SECRET_DOMAIN}
       policy: deny
 
