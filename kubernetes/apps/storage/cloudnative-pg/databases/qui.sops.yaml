@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/core/secret_v1.json
+apiVersion: v1
+kind: Secret
+metadata:
+  name: qui-db
+  namespace: storage
+  labels:
+    cnpg.io/reload: "true"
+type: kubernetes.io/basic-auth
+stringData:
+  username: ENC[AES256_GCM,data:3ftl,iv:UEn0HBBzoVIwX6sTXZiGIlde87bGgUG5C8fOdT6aOK0=,tag:Q/LOLGW8d25ybu8zKlq91g==,type:str]
+  password: ENC[AES256_GCM,data:Lhhc0MUmfb+BPmqA+ggXHsVvskCeqz1EbnDuMfMUilPmhSvTvH0zsWyePHwcvv/V9YJcNUiJoH0Yq4PPtfm6YzrK8lL0vf5E,iv:SbDK+0LoH6x8AwTXf+CArREF4eE/skB6cv+s2WiCCL4=,tag:dxHasgmsWWEs5o4tNwjEEQ==,type:str]
+sops:
+  age:
+    - enc: |
+        -----BEGIN AGE ENCRYPTED FILE-----
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBKWFJPMG5jWHV4SVAycE0v
+        eTFkSkZNcVRxeWVBN1MyZXVIOGcybDNiY0VBCkl3ZDZsYjlzZS9WT1Rha0o0VDN1
+        TDVSM0VvZVNPbmtIRm9IWjlZOERJeVkKLS0tIGxmZDVBVEVnYjRpYUVQdmtGQWZJ
+        amVlaTFjOFhoRmR5Zjk3YjVHVHJiamMKTqTvUR9mYZx//qB5+/DpD55lQ3JKOfV8
+        ImLAID92fFoENtEE+54rDetBUwzbZTyqxLqFbrzUS+s7jbNIy7mxSQ==
+        -----END AGE ENCRYPTED FILE-----
+      recipient: age1undkver5jqs36xk2djfjemx8hyq4zl4wkfkrq3yx36zmedmduvkqkgs0rg
+  encrypted_regex: ^(data|stringData)$
+  lastmodified: "2026-12-03T21:32:43Z"
+  mac: ENC[AES256_GCM,data:VDAU3B+foKvTGa+zbtYpdb9WNI7XrDYoTmX2u905Ir3L55pgnc+T/cHGMPp4KSpsnBc+QHGNvUDyFyt0+5DPi1yqe3KRbUYFzLTjgTeLZ/IcT9zsc3Ym/E0HSsICYxJeUAvDvP1WBOH9cPtSrU43p22pSWUnWvSpXmdqoGLlvxc=,iv:cenfvV3MJh7K2kbhWMsUOld8gTFhNKrfCdtG2c0WrtE=,tag:uYbFqRzu2vyn55iYdFJU0Q==,type:str]
+  mac_only_encrypted: true
+  version: 3.13.3
