@@ -1,0 +1,9 @@
+iptables -I INPUT 1 -i vxlan0 -s 172.16.0.10 -j ACCEPT
+iptables -I INPUT 2 -i vxlan0 -s 172.16.0.11 -j ACCEPT
+iptables -I INPUT 3 -i vxlan0 -j DROP
+iptables -A INPUT -i eth0 -s ${K8S_CLUSTER_CIDR} -p udp --dport 4789 -j ACCEPT
+iptables -A INPUT -i eth0 -s ${K8S_CLUSTER_CIDR} -p icmp --icmp-type echo-request -j ACCEPT
+iptables -A OUTPUT -o vxlan0 -j ACCEPT
+iptables -A FORWARD -i vxlan0 -o wg0 -s 172.16.0.10 -j ACCEPT
+iptables -A FORWARD -i vxlan0 -o wg0 -s 172.16.0.11 -j ACCEPT
+iptables -A FORWARD -i wg0 -o vxlan0 -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT

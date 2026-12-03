@@ -20,6 +20,7 @@ resources:
   - ./jellystat/ks.yaml
   - ./torrent/ks.yaml
   - ./qui/ks.yaml
+  - ./vpn-gateway/ks.yaml
   - ./tqm/ks.yaml
   - ./bazarr/ks.yaml
   - ./deduparr/ks.yaml
