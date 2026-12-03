@@ -43,6 +43,12 @@
   },
   packageRules: [
     {
+      description: "Review the VPN gateway and mousehole images before merge",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["ghcr.io/angelnu/pod-gateway", "docker.io/tmmrtn/mousehole"],
+      automerge: false,
+    },
+    {
       description: "Derive Immich's pgvector version from the pinned PostgreSQL image",
       matchDatasources: ["docker"],
       matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
