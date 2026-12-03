@@ -133,6 +133,9 @@ spec:
             - name: jellystat
               url: "https://jellystat.${SECRET_DOMAIN}"
               icon: "oui:stats"
+            - name: mousehole
+              url: "https://mousehole.${SECRET_DOMAIN}"
+              icon: "mdi:rodent"
             - name: prowlarr
               url: "https://prowlarr.${SECRET_DOMAIN}"
               icon: "mdi:movie-search"
