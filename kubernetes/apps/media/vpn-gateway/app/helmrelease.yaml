@@ -37,7 +37,7 @@ spec:
           routes:
             image: &podGateway
               repository: ghcr.io/angelnu/pod-gateway
-              tag: dev@sha256:8e02fba12acf138422aa6a1e8a0932c835a5eeb4f79ae43a2a967e95a231e728
+              tag: dev@sha256:5cec8432600bebce342df68857a5054d3d3b243b947573e473585267726238c0
             command:
               - /bin/bash
               - -c
