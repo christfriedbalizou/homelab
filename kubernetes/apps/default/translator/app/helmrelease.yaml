@@ -48,7 +48,7 @@ spec:
           app:
             image: &image
               repository: ghcr.io/christfriedbalizou/translator
-              tag: 0.13.1@sha256:a1499d8e34be223943177ed75292c445e214f77f53ee3f66931adae9a9f5a477
+              tag: 0.13.1@sha256:393c5df2df65ed1fd6a6d062a69cf2fd4f151443370fab823e9cf3eca2a6567e
             args: [api]
             env: &env
               TZ: ${TIMEZONE}
