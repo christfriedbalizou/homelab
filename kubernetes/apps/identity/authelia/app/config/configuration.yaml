@@ -56,7 +56,7 @@ duo_api:
   disable: true
 
 access_control:
-  default_policy: two_factor
+  default_policy: deny
   networks:
     - name: internal
       networks:
@@ -131,10 +131,36 @@ access_control:
         - ["group:admin", "group:family"]
 
     - domain:
+        - "actual.${SECRET_DOMAIN}"
+        - "paperless.${SECRET_DOMAIN}"
+        - "mealie.${SECRET_DOMAIN}"
+        - "memos.${SECRET_DOMAIN}"
+        - "notes.${SECRET_DOMAIN}"
+        - "nextcloud.${SECRET_DOMAIN}"
+        - "netbird.${SECRET_DOMAIN}"
+        - "vaultwarden.${SECRET_DOMAIN}"
+        - "immich.${SECRET_DOMAIN}"
+      policy: two_factor
+      subject:
+        - ["group:family"]
+
+    - domain:
+        - "mazanoke.${SECRET_DOMAIN}"
+        - "it-tools.${SECRET_DOMAIN}"
+      policy: two_factor
+      subject:
+        - ["group:admin"]
+        - ["group:family"]
+
+    - domain:
         - "*.${SECRET_DOMAIN}"
       policy: two_factor
       subject:
         - ["group:admin"]
+
+    - domain:
+        - "*.${SECRET_DOMAIN}"
+      policy: deny
 
 definitions:
   user_attributes:
