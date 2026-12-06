@@ -180,3 +180,40 @@ ui:
 
 web:
   port: $${WEB_PORT}
+
+external-endpoints:
+  - name: media-arr
+    group: n8n
+    token: $${N8N_HEARTBEAT_TOKEN}
+    heartbeat:
+      interval: 3h
+    alerts:
+      - type: discord
+        failure-threshold: 1
+        success-threshold: 1
+        send-on-resolved: true
+        description: "n8n media-arr: no successful 08:00 run by 10:00 London, or its watchdog stopped."
+
+  - name: jellyfin
+    group: n8n
+    token: $${N8N_HEARTBEAT_TOKEN}
+    heartbeat:
+      interval: 3h
+    alerts:
+      - type: discord
+        failure-threshold: 1
+        success-threshold: 1
+        send-on-resolved: true
+        description: "n8n jellyfin: no completed scan for 5 h, or its watchdog stopped."
+
+  - name: heartbeat-proof
+    group: n8n
+    token: $${N8N_HEARTBEAT_TOKEN}
+    heartbeat:
+      interval: 10m
+    alerts:
+      - type: discord
+        failure-threshold: 1
+        success-threshold: 1
+        send-on-resolved: true
+        description: "n8n heartbeat proof endpoint."
