@@ -32,7 +32,7 @@ spec:
 
               # Execution
               EXECUTIONS_DATA_PRUNE: true
-              EXECUTIONS_DATA_MAX_AGE: 7
+              EXECUTIONS_DATA_MAX_AGE: 168
               EXECUTIONS_DATA_PRUNE_MAX_COUNT: 50000
 
               # Security
@@ -88,6 +88,18 @@ spec:
             port: *port
     route:
       app:
+        annotations:
+          gatus.home-operations.com/endpoint: |-
+            url: "https://n8n.${SECRET_DOMAIN}/__gatus/${GATUS_AUTHELIA_APIKEY}"
+            conditions:
+              - "[STATUS] != 302"
+              - "[STATUS] < 500"
+            alerts:
+              - type: discord
+                failure-threshold: 10
+                success-threshold: 2
+                send-on-resolved: true
+                description: "n8n unreachable or scaled to 0 for 10 min."
         hostnames:
           - "n8n.${SECRET_DOMAIN}"
         parentRefs:

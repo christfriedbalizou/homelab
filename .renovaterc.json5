@@ -49,6 +49,12 @@
       automerge: false,
     },
     {
+      description: "Review n8n images before merge; upstream tags prereleases as plain versions",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["ghcr.io/n8n-io/n8n"],
+      automerge: false,
+    },
+    {
       description: "Derive Immich's pgvector version from the pinned PostgreSQL image",
       matchDatasources: ["docker"],
       matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
