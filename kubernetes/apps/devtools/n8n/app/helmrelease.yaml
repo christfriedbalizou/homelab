@@ -34,6 +34,7 @@ spec:
               EXECUTIONS_DATA_PRUNE: true
               EXECUTIONS_DATA_MAX_AGE: 168
               EXECUTIONS_DATA_PRUNE_MAX_COUNT: 50000
+              N8N_SCHEDULER_SYSTEM_TASKS_ENABLED: false
 
               # Security
               N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: false
@@ -42,6 +43,7 @@ spec:
               N8N_PROTOCOL: "https"
               N8N_PORT: &port 8080
               N8N_HOST: &host n8n.${SECRET_DOMAIN}
+              N8N_EDITOR_BASE_URL: "https://n8n.${SECRET_DOMAIN}"
               N8N_PUBLIC_API_DISABLED: true
               N8N_PUBLIC_API_SWAGGERUI_DISABLED: true
               N8N_USER_FOLDER: /home/n8n/app
