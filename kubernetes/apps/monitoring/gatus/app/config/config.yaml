@@ -205,15 +205,3 @@ external-endpoints:
         success-threshold: 1
         send-on-resolved: true
         description: "n8n jellyfin: no completed scan for 5 h, or its watchdog stopped."
-
-  - name: heartbeat-proof
-    group: n8n
-    token: $${N8N_HEARTBEAT_TOKEN}
-    heartbeat:
-      interval: 10m
-    alerts:
-      - type: discord
-        failure-threshold: 1
-        success-threshold: 1
-        send-on-resolved: true
-        description: "n8n heartbeat proof endpoint."
