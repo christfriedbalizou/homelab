@@ -94,6 +94,7 @@ spec:
           gatus.home-operations.com/endpoint: |-
             url: "https://n8n.${SECRET_DOMAIN}/__gatus/${GATUS_AUTHELIA_APIKEY}"
             conditions:
+              - "[CONNECTED] == true"
               - "[STATUS] != 302"
               - "[STATUS] < 500"
             alerts:
