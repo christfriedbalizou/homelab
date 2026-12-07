@@ -126,6 +126,21 @@ endpoints:
       - type: discord
         description: "LLDAP LDAP port is not accepting connections."
 
+  - name: Paperless admin blocked
+    group: Identity
+    url: https://paperless.${SECRET_DOMAIN}/%61dmin/
+    interval: 5m
+    client:
+      dns-resolve: tcp://1.1.1.1:53
+    ui:
+      hide-url: true
+    conditions:
+      - "[STATUS] == 403"
+      - "[BODY] == paperless-admin-blocked"
+    alerts:
+      - type: discord
+        description: "Paperless /admin is no longer blocked at envoy-external."
+
   - name: AdGuard DNS
     group: Monitoring
     url: adguard-home.networking.svc.cluster.local:53

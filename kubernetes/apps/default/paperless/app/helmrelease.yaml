@@ -36,6 +36,8 @@ spec:
               PAPERLESS_TASK_WORKERS: "1"
               PAPERLESS_ACCOUNT_ALLOW_SIGNUPS: "false"
               PAPERLESS_SOCIALACCOUNT_ALLOW_SIGNUPS: "true"
+              PAPERLESS_DISABLE_REGULAR_LOGIN: "true"
+              PAPERLESS_REDIRECT_LOGIN_TO_SSO: "true"
               PAPERLESS_CONSUMPTION_DIR: /data/nas/consume
               PAPERLESS_DATA_DIR: /data/local/data
               PAPERLESS_EXPORT_DIR: /data/nas/export
@@ -68,6 +70,15 @@ spec:
 
     route:
       app:
+        annotations:
+          gatus.home-operations.com/endpoint: |-
+            path: ""
+            conditions:
+              - "[STATUS] == 200"
+              - "[BODY] == pat(*form.submit()*)"
+              - "[BODY] != pat(*inputPassword*)"
+            alerts:
+              - type: discord
         hostnames:
           - "paperless.${SECRET_DOMAIN}"
         parentRefs:
@@ -81,6 +92,16 @@ spec:
             backendRefs:
               - identifier: app
                 port: http
+          - matches:
+              - path:
+                  type: PathPrefix
+                  value: /admin
+            filters:
+              - type: ExtensionRef
+                extensionRef:
+                  group: gateway.envoyproxy.io
+                  kind: HTTPRouteFilter
+                  name: paperless-admin-blocked
     persistence:
       data:
         existingClaim: paperless-jericho
