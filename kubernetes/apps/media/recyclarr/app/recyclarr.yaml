@@ -123,6 +123,162 @@ sonarr:
         assign_scores_to:
           - name: FR-ANIME-VOSTFR
 
+      - trash_ids:
+          - e6258996055b9fbab7e9cb2f75819294 # WEB Tier 01
+        assign_scores_to:
+          - name: WEB 1080p
+            score: 1700
+          - name: WEB 1080p - French
+            score: 1700
+          - name: WEB 2160p
+            score: 1700
+          - name: WEB 2160p - French
+            score: 1700
+      - trash_ids:
+          - ddb8eaa9c85a549c50034d280539d54d # FR WEB Tier 01
+        assign_scores_to:
+          - name: WEB 1080p - French
+            score: 1700
+          - name: WEB 2160p - French
+            score: 1700
+      - trash_ids:
+          - 58790d4e2fdcd9733aa7ae68ba2bb503 # WEB Tier 02
+        assign_scores_to:
+          - name: WEB 1080p
+            score: 1650
+          - name: WEB 1080p - French
+            score: 1650
+          - name: WEB 2160p
+            score: 1650
+          - name: WEB 2160p - French
+            score: 1650
+      - trash_ids:
+          - a4c51febd4d8b2a0db10a3c974f21d92 # FR WEB Tier 02
+        assign_scores_to:
+          - name: WEB 1080p - French
+            score: 1650
+          - name: WEB 2160p - French
+            score: 1650
+      - trash_ids:
+          - d0c516558625b04b363fa6c5c2c7cfd4 # WEB Scene
+          - d84935abd3f8556dcd51d4f27e22d0a6 # WEB Tier 03
+        assign_scores_to:
+          - name: WEB 1080p
+            score: 1600
+          - name: WEB 1080p - French
+            score: 1600
+          - name: WEB 2160p
+            score: 1600
+          - name: WEB 2160p - French
+            score: 1600
+      - trash_ids:
+          - dbfc0a4b5cb4cbd693311c4482ae9683 # FR WEB Tier 03
+        assign_scores_to:
+          - name: WEB 1080p - French
+            score: 1600
+          - name: WEB 2160p - French
+            score: 1600
+      - trash_ids:
+          - 2f3422339d185eb227a324644a2fbfca # FR Scene Groups
+        assign_scores_to:
+          - name: WEB 1080p - French
+            score: 1500
+          - name: WEB 2160p - French
+            score: 1500
+      - trash_ids:
+          - d660701077794679fd59e8bdf4ce3a29 # AMZN
+          - f67c9ca88f463a48346062e8ad07713f # ATVP
+          - 77a7b25585c18af08f60b1547bb9b4fb # CC
+          - 36b72f59f4ea20aad9316f475f2d9fbb # DCU
+          - 89358767a60cc28783cdc3d0be9388a4 # DSNP
+          - 7a235133c87f7da4c8cccceca7e3c7a6 # HBO
+          - a880d6abc21e7c16884f3ae393f84179 # HMAX
+          - f6cce30f1733d5c8194222a7507909bb # HULU
+          - d34870697c9db575f17700212167be23 # NF
+          - 1656adc6d7bb2c8cca6acfb6592db421 # PCOK
+          - c67a75ae4a1715f2bb4d492755ba4195 # PMTP
+          - ae58039e1319178e6be73caab5c42166 # SHO
+          - 1efe8da11bfd74fbbcd4d8117ddb9213 # STAN
+          - 0ac24a2a68a9700bcb7eeca8e5cd644c # iT
+        assign_scores_to:
+          - name: WEB 1080p
+            score: 75
+          - name: WEB 1080p - French
+            score: 75
+          - name: WEB 2160p
+            score: 75
+          - name: WEB 2160p - French
+            score: 75
+      - trash_ids:
+          - 44e7c4de10ae50265753082e5dc76047 # Repack3
+        assign_scores_to:
+          - name: WEB 1080p
+            score: 7
+          - name: WEB 1080p - French
+            score: 7
+          - name: WEB 2160p
+            score: 7
+          - name: WEB 2160p - French
+            score: 7
+      - trash_ids:
+          - eb3d5cc0a2be0db205fb823640db6a3c # Repack2
+        assign_scores_to:
+          - name: WEB 1080p
+            score: 6
+          - name: WEB 1080p - French
+            score: 6
+          - name: WEB 2160p
+            score: 6
+          - name: WEB 2160p - French
+            score: 6
+      - trash_ids:
+          - ec8fa7296b64e8cd390a1600981f3923 # Repack/Proper
+        assign_scores_to:
+          - name: WEB 1080p
+            score: 5
+          - name: WEB 1080p - French
+            score: 5
+          - name: WEB 2160p
+            score: 5
+          - name: WEB 2160p - French
+            score: 5
+      - trash_ids:
+          - 47435ece6b99a0b477caf360e79ba0bb # x265 (HD)
+        assign_scores_to:
+          - name: WEB 1080p
+            score: -10000
+          - name: WEB 1080p - French
+            score: -10000
+      - trash_ids:
+          - 85c61753df5da1fb2aab6f2a47426b09 # BR-DISK
+          - 9c11cd3f07101cdba90a2d81cf0e56b4 # LQ
+          - e2315f990da2e2cbfc9fa5b7a6fcfe48 # LQ (Release Title)
+          - 23297a736ca77c0fc8e70f8edd7ee56c # Upscaled
+        assign_scores_to:
+          - name: WEB 1080p
+            score: -10000
+          - name: WEB 1080p - French
+            score: -10000
+          - name: WEB 2160p
+            score: -10000
+          - name: WEB 2160p - French
+            score: -10000
+      - trash_ids:
+          - 3ba797e5dc13af4b8d9bb25e83d90de2 # FR LQ
+          - 07a32f77690263bb9fda1842db7e273f # VOSTFR
+        assign_scores_to:
+          - name: WEB 1080p - French
+            score: -10000
+          - name: WEB 2160p - French
+            score: -10000
+      - trash_ids:
+          - 9b27ab6498ec0f31a3353992e19434ca # DV (w/o HDR fallback)
+        assign_scores_to:
+          - name: WEB 2160p
+            score: -10000
+          - name: WEB 2160p - French
+            score: -10000
+
 radarr:
   standard:
     base_url: http://radarr.media:80
@@ -228,3 +384,238 @@ radarr:
             score: 0
           - name: FR-MULTi-VO-UHD
             score: 0
+      - trash_ids:
+          - ed27ebfef2f323e964fb1f61391bcb35 # HD Bluray Tier 01
+        assign_scores_to:
+          - name: HD
+            score: 1800
+          - name: HD - French
+            score: 1800
+          - name: HD - French Multi Language Only
+            score: 1800
+      - trash_ids:
+          - 5322da05b19d857acc1e75be3edf47b3 # FR HD Bluray Tier 01
+        assign_scores_to:
+          - name: HD - French
+            score: 1800
+          - name: HD - French Multi Language Only
+            score: 1800
+      - trash_ids:
+          - 4d74ac4c4db0b64bff6ce0cffef99bf0 # UHD Bluray Tier 01
+        assign_scores_to:
+          - name: UHD
+            score: 1800
+          - name: UHD - French
+            score: 1800
+          - name: UHD - French Multi Language Only
+            score: 1800
+      - trash_ids:
+          - 64f8f12bbf7472a6ccf838bfd6b5e3e8 # FR UHD Bluray Tier 01
+        assign_scores_to:
+          - name: UHD - French
+            score: 1800
+          - name: UHD - French Multi Language Only
+            score: 1800
+      - trash_ids:
+          - c20c8647f2746a1f4c4262b0fbbeeeae # HD Bluray Tier 02
+        assign_scores_to:
+          - name: HD
+            score: 1750
+          - name: HD - French
+            score: 1750
+          - name: HD - French Multi Language Only
+            score: 1750
+      - trash_ids:
+          - 57f34251344be2e283fc30e00e458be6 # FR HD Bluray Tier 02
+        assign_scores_to:
+          - name: HD - French
+            score: 1750
+          - name: HD - French Multi Language Only
+            score: 1750
+      - trash_ids:
+          - a58f517a70193f8e578056642178419d # UHD Bluray Tier 02
+        assign_scores_to:
+          - name: UHD
+            score: 1750
+          - name: UHD - French
+            score: 1750
+          - name: UHD - French Multi Language Only
+            score: 1750
+      - trash_ids:
+          - 0dcf0c8a386d82e3f2d424189af14065 # FR UHD Bluray Tier 02
+        assign_scores_to:
+          - name: UHD - French
+            score: 1750
+          - name: UHD - French Multi Language Only
+            score: 1750
+      - trash_ids:
+          - c20f169ef63c5f40c2def54abaf4438e # WEB Tier 01
+        assign_scores_to:
+          - name: HD
+            score: 1700
+          - name: HD - French
+            score: 1700
+          - name: HD - French Multi Language Only
+            score: 1700
+          - name: UHD
+            score: 1700
+          - name: UHD - French
+            score: 1700
+          - name: UHD - French Multi Language Only
+            score: 1700
+      - trash_ids:
+          - 9790a618cec1aeac8ce75601a17ea40d # FR WEB Tier 01
+        assign_scores_to:
+          - name: HD - French
+            score: 1700
+          - name: UHD - French
+            score: 1700
+      - trash_ids:
+          - e71939fae578037e7aed3ee219bbe7c1 # UHD Bluray Tier 03
+        assign_scores_to:
+          - name: UHD
+            score: 1700
+          - name: UHD - French
+            score: 1700
+          - name: UHD - French Multi Language Only
+            score: 1700
+      - trash_ids:
+          - 403816d65392c79236dcb6dd591aeda4 # WEB Tier 02
+        assign_scores_to:
+          - name: HD
+            score: 1650
+          - name: HD - French
+            score: 1650
+          - name: HD - French Multi Language Only
+            score: 1650
+          - name: UHD
+            score: 1650
+          - name: UHD - French
+            score: 1650
+          - name: UHD - French Multi Language Only
+            score: 1650
+      - trash_ids:
+          - 3c83a765f84239716bd5fd2d7af188f9 # FR WEB Tier 02
+        assign_scores_to:
+          - name: HD - French
+            score: 1650
+          - name: UHD - French
+            score: 1650
+      - trash_ids:
+          - af94e0fe497124d1f9ce732069ec8c3b # WEB Tier 03
+        assign_scores_to:
+          - name: HD
+            score: 1600
+          - name: HD - French
+            score: 1600
+          - name: HD - French Multi Language Only
+            score: 1600
+          - name: UHD
+            score: 1600
+          - name: UHD - French
+            score: 1600
+          - name: UHD - French Multi Language Only
+            score: 1600
+      - trash_ids:
+          - 0d94489c0d5828cd3bf9409d309fb32b # FR Scene Groups
+        assign_scores_to:
+          - name: HD - French
+            score: 1500
+          - name: UHD - French
+            score: 1500
+      - trash_ids:
+          - 2a6039655313bf5dab1e43523b62c374 # MA
+        assign_scores_to:
+          - name: HD
+            score: 20
+          - name: HD - French
+            score: 20
+          - name: HD - French Multi Language Only
+            score: 20
+          - name: UHD
+            score: 20
+          - name: UHD - French
+            score: 20
+          - name: UHD - French Multi Language Only
+            score: 20
+      - trash_ids:
+          - cc5e51a9e85a6296ceefe097a77f12f4 # BCORE
+        assign_scores_to:
+          - name: HD
+            score: 15
+          - name: HD - French
+            score: 15
+          - name: HD - French Multi Language Only
+            score: 15
+          - name: UHD
+            score: 15
+          - name: UHD - French
+            score: 15
+          - name: UHD - French Multi Language Only
+            score: 15
+      - trash_ids:
+          - ae43b294509409a6a13919dedd4764c4 # Repack2
+        assign_scores_to:
+          - name: HD
+            score: 6
+          - name: HD - French
+            score: 6
+          - name: HD - French Multi Language Only
+            score: 6
+          - name: UHD
+            score: 6
+          - name: UHD - French
+            score: 6
+          - name: UHD - French Multi Language Only
+            score: 6
+      - trash_ids:
+          - e7718d7a3ce595f289bfee26adc178f5 # Repack/Proper
+        assign_scores_to:
+          - name: HD
+            score: 5
+          - name: HD - French
+            score: 5
+          - name: HD - French Multi Language Only
+            score: 5
+          - name: UHD
+            score: 5
+          - name: UHD - French
+            score: 5
+          - name: UHD - French Multi Language Only
+            score: 5
+      - trash_ids:
+          - b8cd450cbfa689c0259a01d9e29ba3d6 # 3D
+          - ed38b889b31be83fda192888e2286d83 # BR-DISK
+          - 90a6f9a284dff5103f6346090e6280c8 # LQ
+          - e204b80c87be9497a8a6eaff48f72905 # LQ (Release Title)
+          - bfd8eb01832d646a0a89c4deb46f8564 # Upscaled
+          - dc98083864ea246d05a42df0d05f81cc # x265 (HD)
+        assign_scores_to:
+          - name: HD
+            score: -10000
+          - name: HD - French
+            score: -10000
+          - name: HD - French Multi Language Only
+            score: -10000
+          - name: UHD
+            score: -10000
+          - name: UHD - French
+            score: -10000
+          - name: UHD - French Multi Language Only
+            score: -10000
+      - trash_ids:
+          - 48f031e76111f17ea94898f4cdc34fdc # FR LQ
+        assign_scores_to:
+          - name: HD - French
+            score: -10000
+          - name: UHD - French
+            score: -10000
+      - trash_ids:
+          - 923b6abef9b17f937fab56cfcf89e1f1 # DV (w/o HDR fallback)
+        assign_scores_to:
+          - name: UHD
+            score: -10000
+          - name: UHD - French
+            score: -10000
+          - name: UHD - French Multi Language Only
+            score: -10000
