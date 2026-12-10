@@ -3,6 +3,12 @@ server:
   disable_healthcheck: true
   buffers:
     read: 2048000
+  endpoints:
+    authz:
+      ext-authz:
+        implementation: ExtAuthz
+        authn_strategies:
+          - name: CookieSession
 
 certificates_directory: /config/certs
 
