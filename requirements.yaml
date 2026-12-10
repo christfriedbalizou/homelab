@@ -9,4 +9,4 @@ collections:
   - name: community.sops
     version: 2.5.1
   - name: kubernetes.core
-    version: 6.6.0
+    version: 7.0.0
