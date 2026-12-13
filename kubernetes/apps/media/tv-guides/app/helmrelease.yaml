@@ -40,7 +40,7 @@ spec:
           app:
             image:
               repository: ghcr.io/christfriedbalizou/tv-guides
-              tag: 0.6.0@sha256:1d469cacf6ec69857243a11dd2f40ebe8ccaab416f1b19ea7299a9e561811b8b
+              tag: 0.6.1@sha256:5e1c6b560f1d95c6045d47d8266b33be2ac533b832c8fb5877c51b460bbd2394
             args: [run]
             env:
               TZ: ${TIMEZONE}
