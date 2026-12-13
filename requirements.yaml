@@ -7,6 +7,6 @@ collections:
   - name: community.general
     version: 14.1.0
   - name: community.sops
-    version: 2.5.1
+    version: 2.5.2
   - name: kubernetes.core
     version: 7.0.0
