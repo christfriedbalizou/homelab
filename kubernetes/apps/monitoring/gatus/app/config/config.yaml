@@ -155,6 +155,41 @@ endpoints:
       - type: discord
         description: "AdGuard DNS query failed."
 
+  - name: AdGuard split-horizon
+    group: Monitoring
+    url: adguard-home.networking.svc.cluster.local:53
+    interval: 1m
+    dns:
+      query-name: jellyfin.${SECRET_DOMAIN}
+      query-type: A
+    conditions:
+      - "[DNS_RCODE] == NOERROR"
+      - "[BODY] == ${METALLB_EXTERNAL_INGRESS_ADDR}"
+    alerts:
+      - type: discord
+        description: "AdGuard no longer answers the internal gateway for the domain; NetBird traffic would go through Cloudflare."
+
+  - name: NetBird management
+    group: Networking
+    url: http://netbird-management.networking.svc.cluster.local/oauth2/.well-known/openid-configuration
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+    alerts:
+      - type: discord
+        description: "NetBird management is not answering; new NetBird logins fail."
+
+  - name: NetBird routers
+    group: Networking
+    url: http://kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090/api/v1/query?query=sum(kube_deployment_status_replicas_available%7Bnamespace%3D%22networking%22%2Cdeployment%3D~%22mooncake%7Clittlecato%7Cquinnergon%22%7D)
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY].data.result[0].value[1] == 3"
+    alerts:
+      - type: discord
+        description: "Fewer than 3 NetBird routers are connected."
+
   - name: Cloudflared
     group: Monitoring
     url: http://cloudflared.networking.svc.cluster.local:8080/ready
