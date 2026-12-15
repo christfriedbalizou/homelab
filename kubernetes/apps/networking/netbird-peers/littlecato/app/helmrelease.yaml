@@ -16,6 +16,13 @@ spec:
         annotations:
           reloader.stakater.com/auto: "true"
         pod:
+          dnsPolicy: None
+          dnsConfig:
+            nameservers:
+              - "${ADGUARD_ADDR_NS1}"
+            options:
+              - name: ndots
+                value: "1"
           hostAliases:
             - ip: "${METALLB_EXTERNAL_INGRESS_ADDR}"
               hostnames:
@@ -51,6 +58,21 @@ spec:
             envFrom:
               - secretRef:
                   name: netbird-peers-secrets
+            probes:
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  exec:
+                    command:
+                      - netbird
+                      - status
+                      - --check
+                      - startup
+                  initialDelaySeconds: 10
+                  periodSeconds: 30
+                  timeoutSeconds: 10
+                  failureThreshold: 3
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
