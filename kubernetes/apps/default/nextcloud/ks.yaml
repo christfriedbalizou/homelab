@@ -35,6 +35,20 @@ spec:
       kind: HelmRelease
       name: nextcloud
       namespace: default
+    - apiVersion: cert-manager.io/v1
+      kind: Certificate
+      name: libresign-ca
+      namespace: default
+  healthCheckExprs:
+    - apiVersion: cert-manager.io/v1
+      kind: Certificate
+      current: >-
+        has(status.conditions) &&
+        status.conditions.exists(c, c.type == 'Ready' && c.status == 'True')
+      failed: >-
+        has(status.conditions) &&
+        status.conditions.exists(c, c.type == 'Ready' && c.status == 'False') &&
+        !status.conditions.exists(c, c.type == 'Issuing' && c.status == 'True')
   interval: 30m
   retryInterval: 1m
   timeout: 3m
@@ -43,3 +57,5 @@ spec:
       namespace: default
     - name: cloudnative-pg-databases
       namespace: storage
+    - name: cert-manager-issuers
+      namespace: cert-manager

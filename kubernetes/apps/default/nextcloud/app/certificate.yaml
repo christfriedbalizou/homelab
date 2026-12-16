@@ -1,0 +1,31 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: libresign-ca
+spec:
+  isCA: true
+  commonName: LibreSign ${SECRET_DOMAIN}
+  subject:
+    organizations:
+      - ${SECRET_DOMAIN}
+    countries:
+      - ${REGION}
+    organizationalUnits:
+      - libresign-ca-id:v9lwucq6mq_g:1_e:o
+  secretName: libresign-ca
+  duration: 87600h
+  renewBefore: 720h
+  privateKey:
+    algorithm: RSA
+    size: 4096
+    encoding: PKCS8
+    rotationPolicy: Never
+  usages:
+    - cert sign
+    - crl sign
+    - digital signature
+  issuerRef:
+    name: lldap-internal-selfsigned
+    kind: ClusterIssuer
+    group: cert-manager.io

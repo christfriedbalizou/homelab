@@ -79,6 +79,16 @@ spec:
               - key: passwd
                 path: passwd
             defaultMode: 0444
+        - name: libresign-ca
+          secret:
+            secretName: libresign-ca
+            optional: true
+            items:
+              - key: tls.crt
+                path: ca.pem
+              - key: tls.key
+                path: ca-key.pem
+            defaultMode: 0440
 
       extraVolumeMounts:
         - name: startup-hooks
@@ -95,6 +105,9 @@ spec:
         - name: nextcloud-passwd
           mountPath: /etc/passwd
           subPath: passwd
+          readOnly: true
+        - name: libresign-ca
+          mountPath: /var/www/html/data/appdata_ocahjka0dxb2/libresign/pki/v9lwucq6mq_1_openssl
           readOnly: true
 
       extraInitContainers:

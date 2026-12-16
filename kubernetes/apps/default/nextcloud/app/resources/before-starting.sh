@@ -91,7 +91,26 @@ configure_notifications() {
   occ config:app:set notifications setting_batchtime --type=integer --value=1 >/dev/null
 }
 
+configure_libresign() {
+  set_app_config libresign signature_text '{"render_mode":"graphic"}'
+}
+
+install_libresign_binaries() {
+  if timeout -k 5 220 php /var/www/html/occ --no-interaction libresign:install --java --jsignpdf --pdftk; then
+    log "LibreSign binary install finished"
+  else
+    log "LibreSign binary install failed or timed out (exit $?); Nextcloud starts without it"
+  fi
+  rows=$(timeout -k 5 30 php /var/www/html/occ --no-ansi libresign:configure:check 2>/dev/null) || rows=""
+  bad=$(printf '%s\n' "$rows" | awk '$1 == "error" && ($2 == "java" || $2 == "jsignpdf" || $2 == "pdftk") { printf " %s", $2 }')
+  if [ -n "$bad" ]; then
+    log "LibreSign binaries not verified:$bad"
+  fi
+}
+
 cd /var/www/html
 run_step "Nextcloud readiness" retry "Nextcloud readiness" occ status --exit-code
 run_step "Nextcloud Office" configure_office
 run_step "Background jobs and notification emails" configure_notifications
+run_step "LibreSign signature stamp" configure_libresign
+run_step "LibreSign binaries" install_libresign_binaries
