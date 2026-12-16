@@ -144,6 +144,8 @@ spec:
         parentRefs:
           - name: envoy-external
             namespace: networking
+          - name: envoy-netbird
+            namespace: networking
         rules:
           - matches:
               - path:
@@ -174,6 +176,8 @@ spec:
         parentRefs:
           - name: envoy-external
             namespace: networking
+          - name: envoy-netbird
+            namespace: networking
         rules:
           - matches:
               - method:
@@ -195,6 +199,8 @@ spec:
           - "netbird.${SECRET_DOMAIN}"
         parentRefs:
           - name: envoy-external
+            namespace: networking
+          - name: envoy-netbird
             namespace: networking
         rules:
           - matches:
