@@ -179,6 +179,19 @@ endpoints:
       - type: discord
         description: "NetBird management is not answering; new NetBird logins fail."
 
+  - name: NetBird through Cloudflare
+    group: Networking
+    url: https://netbird.${SECRET_DOMAIN}/oauth2/.well-known/openid-configuration
+    interval: 1m
+    client:
+      dns-resolver: tcp://1.1.1.1:53
+    conditions:
+      - "[CONNECTED] == true"
+      - "[STATUS] == 200"
+    alerts:
+      - type: discord
+        description: "NetBird management is unreachable through Cloudflare; remote NetBird logins fail."
+
   - name: NetBird routers
     group: Networking
     url: http://kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090/api/v1/query?query=sum(kube_deployment_status_replicas_available%7Bnamespace%3D%22networking%22%2Cdeployment%3D~%22mooncake%7Clittlecato%7Cquinnergon%22%7D)
