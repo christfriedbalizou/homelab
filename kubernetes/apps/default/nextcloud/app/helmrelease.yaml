@@ -72,6 +72,13 @@ spec:
             defaultMode: 0755
         - name: nextcloud-redis
           emptyDir: {}
+        - name: nextcloud-passwd
+          secret:
+            secretName: nextcloud-secrets
+            items:
+              - key: passwd
+                path: passwd
+            defaultMode: 0444
 
       extraVolumeMounts:
         - name: startup-hooks
@@ -85,6 +92,10 @@ spec:
         - name: nextcloud-redis
           mountPath: /usr/local/etc/php/conf.d/redis-session.ini
           subPath: redis-session.ini
+        - name: nextcloud-passwd
+          mountPath: /etc/passwd
+          subPath: passwd
+          readOnly: true
 
       extraInitContainers:
         - name: init-redis
