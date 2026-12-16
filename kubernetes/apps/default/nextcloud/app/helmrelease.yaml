@@ -125,6 +125,10 @@ spec:
         secretName: *secret
 
       extraEnv:
+        - name: LANG
+          value: C.UTF-8
+        - name: LC_ALL
+          value: C.UTF-8
         - name: REDIS_HOST
           value: dragonfly.storage.svc.cluster.local
         - name: NC_serverid
