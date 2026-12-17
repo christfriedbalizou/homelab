@@ -40,7 +40,7 @@ spec:
           app:
             image:
               repository: docker.io/facefusion/facefusion
-              tag: 3.9.2-cpu@sha256:e7e51277c5c6744a5b7e4cb2af415eabfc1fe5b1a705df36d88ec90d187724dd
+              tag: 3.10.0-cpu@sha256:58b4d71521eb3e2361662a00777569aafbaf226cd8699d81acd0f3e726743f3f
             command:
               - python
               - facefusion.py
