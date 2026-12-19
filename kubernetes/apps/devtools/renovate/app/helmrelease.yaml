@@ -30,7 +30,7 @@ spec:
           app:
             image:
               repository: ghcr.io/renovatebot/renovate
-              tag: 45.43.6
+              tag: 45.43.7
             env:
               LOG_LEVEL: info
               RENOVATE_PLATFORM: forgejo
