@@ -16,7 +16,7 @@ spec:
       registry: docker.io
       repository: library/nextcloud
       flavor: apache
-      tag: 35.0.4@sha256:044e69b7758f478c7498e4a584e3c9e1c852f7a64d337e57613d79642cf81a50
+      tag: 35.0.4@sha256:5595ae2387a168ecb18f68deb26bd6d18da38e10da689a1b229cc74a231a40cc
 
     livenessProbe:
       enabled: false
