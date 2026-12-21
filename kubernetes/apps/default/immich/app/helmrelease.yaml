@@ -12,11 +12,11 @@ spec:
   install:
     remediation:
       retries: 3
+  timeout: 30m
   upgrade:
     cleanupOnFail: true
     remediation:
-      strategy: rollback
-      retries: 3
+      retries: 0
   dependsOn:
     - name: cloudnative-pg
       namespace: storage
