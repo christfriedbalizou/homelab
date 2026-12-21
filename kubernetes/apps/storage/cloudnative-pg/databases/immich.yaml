@@ -39,5 +39,4 @@ spec:
   - name: vector
     ensure: present
   - name: vchord
-    ensure: present
-    version: 1.5.0
+    ensure: absent
