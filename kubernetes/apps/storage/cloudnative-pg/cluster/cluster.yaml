@@ -5,8 +5,6 @@ kind: Cluster
 metadata:
   name: postgres
   namespace: storage
-  annotations:
-    cnpg.io/skipEmptyWalArchiveCheck: "enabled"
 spec:
   instances: 2
   primaryUpdateMethod: switchover
@@ -43,14 +41,6 @@ spec:
   plugins:
     - name: barman-cloud.cloudnative-pg.io
       isWALArchiver: true
-      parameters: &barmanParameters
+      parameters:
         barmanObjectName: minio
         serverName: postgres-v1
-  bootstrap:
-    recovery:
-      source: source
-  externalClusters:
-    - name: source
-      plugin:
-        name: barman-cloud.cloudnative-pg.io
-        parameters: *barmanParameters
