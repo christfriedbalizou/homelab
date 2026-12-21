@@ -6,7 +6,7 @@ metadata:
   name: translator
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: translator
   login: true
   superuser: false
@@ -23,7 +23,7 @@ metadata:
   name: translator
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: translator
   owner: translator
   databaseReclaimPolicy: retain

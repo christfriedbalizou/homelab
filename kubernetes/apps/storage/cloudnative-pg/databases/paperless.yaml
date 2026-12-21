@@ -6,7 +6,7 @@ metadata:
   name: paperless
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: paperless
   login: true
   inherit: true
@@ -27,7 +27,7 @@ metadata:
   name: paperless
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: paperless
   owner: paperless
   databaseReclaimPolicy: retain

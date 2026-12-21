@@ -6,7 +6,7 @@ metadata:
   name: prowlarr
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: prowlarr
   login: true
   inherit: true
@@ -27,7 +27,7 @@ metadata:
   name: prowlarr
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: prowlarr
   owner: prowlarr
   databaseReclaimPolicy: retain
@@ -39,7 +39,7 @@ metadata:
   name: prowlarr-log
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: prowlarr-log
   owner: prowlarr
   databaseReclaimPolicy: retain

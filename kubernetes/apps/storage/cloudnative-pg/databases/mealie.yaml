@@ -6,7 +6,7 @@ metadata:
   name: mealie
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: mealie
   login: true
   inherit: true
@@ -27,7 +27,7 @@ metadata:
   name: mealie
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: mealie
   owner: mealie
   databaseReclaimPolicy: retain

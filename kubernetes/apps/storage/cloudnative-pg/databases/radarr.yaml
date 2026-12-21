@@ -6,7 +6,7 @@ metadata:
   name: radarr
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: radarr
   login: true
   inherit: true
@@ -27,7 +27,7 @@ metadata:
   name: radarr
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: radarr
   owner: radarr
   databaseReclaimPolicy: retain
@@ -39,7 +39,7 @@ metadata:
   name: radarr-log
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: radarr-log
   owner: radarr
   databaseReclaimPolicy: retain

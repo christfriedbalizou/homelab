@@ -6,7 +6,7 @@ metadata:
   name: autobrr
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: autobrr
   login: true
   inherit: true
@@ -27,7 +27,7 @@ metadata:
   name: autobrr
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: autobrr
   owner: autobrr
   databaseReclaimPolicy: retain

@@ -6,7 +6,7 @@ metadata:
   name: memos
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: memos
   login: true
   inherit: true
@@ -27,7 +27,7 @@ metadata:
   name: memos
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: memos
   owner: memos
   databaseReclaimPolicy: retain

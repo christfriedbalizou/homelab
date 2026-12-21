@@ -6,7 +6,7 @@ metadata:
   name: forgejo
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: forgejo
   login: true
   inherit: true
@@ -27,7 +27,7 @@ metadata:
   name: forgejo
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: forgejo
   owner: forgejo
   databaseReclaimPolicy: retain

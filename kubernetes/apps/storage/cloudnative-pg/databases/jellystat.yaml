@@ -6,7 +6,7 @@ metadata:
   name: jellystat
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: jellystat
   login: true
   inherit: true
@@ -27,7 +27,7 @@ metadata:
   name: jellystat
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: jellystat
   owner: jellystat
   databaseReclaimPolicy: retain

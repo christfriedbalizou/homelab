@@ -6,7 +6,7 @@ metadata:
   name: nextcloud
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: nextcloud
   login: true
   inherit: true
@@ -27,7 +27,7 @@ metadata:
   name: nextcloud
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: nextcloud
   owner: nextcloud
   databaseReclaimPolicy: retain
