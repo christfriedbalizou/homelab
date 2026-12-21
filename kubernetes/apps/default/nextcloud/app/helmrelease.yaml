@@ -54,7 +54,7 @@ spec:
     externalDatabase:
       enabled: true
       type: postgresql
-      host: postgres-lb.storage.svc.cluster.local:5432
+      host: postgres-rw.storage.svc.cluster.local:5432
       existingSecret:
         enabled: true
         secretName: &secret nextcloud-secrets

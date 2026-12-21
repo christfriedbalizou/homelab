@@ -73,7 +73,7 @@ gitea:
       OLDER_THAN: 2h
     database:
       DB_TYPE: postgres
-      HOST: postgres-lb.storage.svc.cluster.local:5432
+      HOST: postgres-rw.storage.svc.cluster.local:5432
       NAME: forgejo
     indexer:
       ISSUE_INDEXER_TYPE: bleve

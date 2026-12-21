@@ -60,7 +60,7 @@ spec:
 
               # Database
               DB_TYPE: postgresdb
-              DB_POSTGRESDB_HOST: &postgres postgres-lb.storage.svc.cluster.local
+              DB_POSTGRESDB_HOST: &postgres postgres-rw.storage.svc.cluster.local
 
               # User Management
               N8N_SMTP_HOST: smtp-relay.networking.svc.cluster.local
