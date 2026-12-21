@@ -45,17 +45,17 @@ spec:
               RADARR__INSTANCE_NAME: Radarr
               RADARR__PORT: &port 80
               RADARR__LOG_LEVEL: info
-              RADARR__POSTGRES_HOST: &postgres postgres-rw.storage.svc.cluster.local
-              RADARR__POSTGRES_MAIN_DB: "radarr"
-              RADARR__POSTGRES_LOG_DB: "radarr-log"
+              RADARR__POSTGRES__HOST: &postgres postgres-rw.storage.svc.cluster.local
+              RADARR__POSTGRES__MAINDB: "radarr"
+              RADARR__POSTGRES__LOGDB: "radarr-log"
               RADARR__AUTH__METHOD: "External"
               RADARR__AUTH__REQUIRED: DisabledForLocalAddresses
-              RADARR__POSTGRES_PASSWORD:
+              RADARR__POSTGRES__PASSWORD:
                 valueFrom:
                   secretKeyRef:
                     name: cluster-media-secrets
                     key: "RADARR_0_POSTGRES_PASSWORD"
-              RADARR__POSTGRES_USER:
+              RADARR__POSTGRES__USER:
                 valueFrom:
                   secretKeyRef:
                     name: cluster-media-secrets
