@@ -61,6 +61,13 @@ storage:
 duo_api:
   disable: true
 
+regulation:
+  modes:
+    - user
+  max_retries: 5
+  find_time: 10m
+  ban_time: 15m
+
 access_control:
   default_policy: deny
   networks:
