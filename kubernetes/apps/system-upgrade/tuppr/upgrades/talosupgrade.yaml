@@ -12,6 +12,11 @@ spec:
     rebootMode: powercycle
     drainTimeout: 35m
     timeout: 60m
+  maintenance:
+    windows:
+      - start: "0 6 * * *"
+        duration: 3h
+        timezone: UTC
   healthChecks:
     - apiVersion: v1
       kind: Node
