@@ -6,7 +6,7 @@ metadata:
   name: netbird
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: netbird
   login: true
   inherit: true
@@ -27,7 +27,7 @@ metadata:
   name: netbird
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: netbird
   owner: netbird
   databaseReclaimPolicy: retain

@@ -6,7 +6,7 @@ metadata:
   name: qui
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: qui
   login: true
   inherit: true
@@ -27,7 +27,7 @@ metadata:
   name: qui
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: qui
   owner: qui
   databaseReclaimPolicy: retain

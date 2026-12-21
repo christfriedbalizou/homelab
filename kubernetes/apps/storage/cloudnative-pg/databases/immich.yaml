@@ -6,7 +6,7 @@ metadata:
   name: immich
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: immich
   login: true
   inherit: true
@@ -27,7 +27,7 @@ metadata:
   name: immich
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: immich
   owner: immich
   databaseReclaimPolicy: retain
@@ -38,4 +38,6 @@ spec:
     ensure: present
   - name: vector
     ensure: present
-    version: 0.8.6
+  - name: vchord
+    ensure: present
+    version: 1.5.0

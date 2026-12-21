@@ -6,7 +6,7 @@ metadata:
   name: sonarr
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: sonarr
   login: true
   inherit: true
@@ -27,7 +27,7 @@ metadata:
   name: sonarr
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: sonarr
   owner: sonarr
   databaseReclaimPolicy: retain
@@ -39,7 +39,7 @@ metadata:
   name: sonarr-log
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: sonarr-log
   owner: sonarr
   databaseReclaimPolicy: retain

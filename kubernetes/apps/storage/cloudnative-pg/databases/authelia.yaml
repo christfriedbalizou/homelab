@@ -6,7 +6,7 @@ metadata:
   name: authelia
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: authelia
   login: true
   inherit: true
@@ -27,7 +27,7 @@ metadata:
   name: authelia
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: authelia
   owner: authelia
   databaseReclaimPolicy: retain

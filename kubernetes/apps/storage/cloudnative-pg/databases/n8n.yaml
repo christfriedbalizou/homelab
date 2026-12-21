@@ -6,7 +6,7 @@ metadata:
   name: n8n
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: n8n
   login: true
   inherit: true
@@ -27,7 +27,7 @@ metadata:
   name: n8n
 spec:
   cluster:
-    name: postgres18
+    name: postgres
   name: n8n
   owner: n8n
   databaseReclaimPolicy: retain
