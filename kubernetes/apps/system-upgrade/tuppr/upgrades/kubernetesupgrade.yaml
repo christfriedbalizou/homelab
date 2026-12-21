@@ -8,6 +8,11 @@ spec:
   kubernetes:
     # renovate: datasource=docker depName=ghcr.io/siderolabs/kubelet
     version: v1.38.0
+  maintenance:
+    windows:
+      - start: "0 6 * * *"
+        duration: 3h
+        timezone: UTC
   healthChecks:
     # The current Talos release supplies the Kubernetes upgrade client's version.
     - apiVersion: tuppr.home-operations.com/v1alpha1
