@@ -45,17 +45,17 @@ spec:
               SONARR__INSTANCE_NAME: Sonarr
               SONARR__PORT: &port 8989
               SONARR__LOG_LEVEL: info
-              SONARR__POSTGRES_HOST: &postgres postgres-rw.storage.svc.cluster.local
-              SONARR__POSTGRES_MAIN_DB: "sonarr"
-              SONARR__POSTGRES_LOG_DB: "sonarr-log"
+              SONARR__POSTGRES__HOST: &postgres postgres-rw.storage.svc.cluster.local
+              SONARR__POSTGRES__MAINDB: "sonarr"
+              SONARR__POSTGRES__LOGDB: "sonarr-log"
               SONARR__AUTH__METHOD: External
               SONARR__AUTH__REQUIRED: DisabledForLocalAddresses
-              SONARR__POSTGRES_PASSWORD:
+              SONARR__POSTGRES__PASSWORD:
                 valueFrom:
                   secretKeyRef:
                     name: cluster-media-secrets
                     key: "SONARR_0_POSTGRES_PASSWORD"
-              SONARR__POSTGRES_USER:
+              SONARR__POSTGRES__USER:
                 valueFrom:
                   secretKeyRef:
                     name: cluster-media-secrets
