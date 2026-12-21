@@ -223,6 +223,30 @@ endpoints:
       - type: discord
         description: "SMTP relay is not accepting connections."
 
+  - name: Jellyfin public user list
+    group: Media
+    url: https://jellyfin.${SECRET_DOMAIN}/Users/Public
+    interval: 5m
+    client:
+      dns-resolver: tcp://1.1.1.1:53
+    conditions:
+      - "[STATUS] == 200"
+      - "len([BODY]) == 0"
+    alerts:
+      - type: discord
+        description: "Jellyfin lists an account on its public login screen; hide it in Dashboard > Users."
+
+  - name: Jellyfin TV frame header
+    group: Media
+    url: http://blackbox-exporter-prometheus-blackbox-exporter.monitoring.svc.cluster.local:9115/probe?module=http_no_frame_header&target=https://jellyfin.${SECRET_DOMAIN}/web/index.html
+    interval: 5m
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY] == pat(*probe_success 1*)"
+    alerts:
+      - type: discord
+        description: "Jellyfin through Cloudflare sends X-Frame-Options (or bypasses Cloudflare); the LG webOS app fails with error -27."
+
 metrics: true
 
 storage:

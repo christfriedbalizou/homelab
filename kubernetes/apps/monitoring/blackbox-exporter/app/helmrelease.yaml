@@ -22,6 +22,20 @@ spec:
         tcp_connect:
           prober: tcp
           timeout: 5s
+        http_no_frame_header:
+          prober: http
+          timeout: 10s
+          http:
+            preferred_ip_protocol: ip4
+            ip_protocol_fallback: false
+            valid_status_codes: [200]
+            fail_if_header_matches:
+              - header: X-Frame-Options
+                regexp: ".+"
+                allow_missing: true
+            fail_if_header_not_matches:
+              - header: Server
+                regexp: "(?i)^cloudflare$"
     serviceMonitor:
       enabled: true
       defaults:
