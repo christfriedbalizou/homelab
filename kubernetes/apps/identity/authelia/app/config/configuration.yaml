@@ -547,6 +547,7 @@ identity_providers:
         client_secret: '${NETBIRD_OIDC_CLIENT_SECRET_PBKDF2}'
         public: false
         authorization_policy: one_factor
+        pre_configured_consent_duration: 1y
         require_pkce: false
         redirect_uris:
           - https://netbird.${SECRET_DOMAIN}/auth/callback
