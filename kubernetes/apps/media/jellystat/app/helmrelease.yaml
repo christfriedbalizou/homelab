@@ -38,7 +38,7 @@ spec:
               tag: 1.1.12@sha256:e61c759ec706da378bc8374e797da1dfd298ab30f804cefd82d192c301a888c7
             env:
               POSTGRES_PORT: "5432"
-              POSTGRES_IP: &postgres postgres-lb.storage.svc.cluster.local
+              POSTGRES_IP: &postgres postgres-rw.storage.svc.cluster.local
               POSTGRES_PASSWORD:
                 valueFrom:
                   secretKeyRef:

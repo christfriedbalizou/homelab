@@ -45,7 +45,7 @@ spec:
               SONARR__INSTANCE_NAME: Sonarr
               SONARR__PORT: &port 8989
               SONARR__LOG_LEVEL: info
-              SONARR__POSTGRES_HOST: &postgres postgres-lb.storage.svc.cluster.local
+              SONARR__POSTGRES_HOST: &postgres postgres-rw.storage.svc.cluster.local
               SONARR__POSTGRES_MAIN_DB: "sonarr"
               SONARR__POSTGRES_LOG_DB: "sonarr-log"
               SONARR__AUTH__METHOD: External

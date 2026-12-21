@@ -54,7 +54,7 @@ spec:
               QUI__ALLOWED_HOSTS: &host qui.${SECRET_DOMAIN}
               QUI__SESSION_COOKIE_SECURE: "true"
               QUI__DATABASE_ENGINE: postgres
-              QUI__DATABASE_HOST: postgres-lb.storage.svc.cluster.local
+              QUI__DATABASE_HOST: postgres-rw.storage.svc.cluster.local
               QUI__DATABASE_PORT: "5432"
               QUI__DATABASE_NAME: qui
               QUI__DATABASE_SSL_MODE: require

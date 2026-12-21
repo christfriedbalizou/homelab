@@ -21,6 +21,7 @@ resources:
   - ./nvidia
   - ./node-feature-discovery
   - ./openebs
+  - ./plugin-barman-cloud
   - ./prometheus-adapter
   - ./silence-operator
   - ./snmp-exporter

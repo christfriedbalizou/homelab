@@ -39,7 +39,7 @@ spec:
               AUTOBRR__HOST: 0.0.0.0
               AUTOBRR__LOG_LEVEL: INFO
               AUTOBRR__DATABASE_TYPE: postgres
-              AUTOBRR__POSTGRES_HOST: &postgres postgres-lb.storage.svc.cluster.local
+              AUTOBRR__POSTGRES_HOST: &postgres postgres-rw.storage.svc.cluster.local
               AUTOBRR__POSTGRES_DATABASE: &dbName autobrr
               AUTOBRR__POSTGRES_USER:
                 valueFrom:

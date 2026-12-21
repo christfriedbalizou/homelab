@@ -53,7 +53,7 @@ notifier:
 storage:
   encryption_key: ${AUTHELIA_STORAGE_ENCRYPTION_KEY}
   postgres:
-    address: postgres-lb.storage.svc.cluster.local:5432
+    address: postgres-rw.storage.svc.cluster.local:5432
     database: authelia
     username: ${AUTHELIA_STORAGE_POSTGRES_USERNAME}
     password: ${AUTHELIA_STORAGE_POSTGRES_PASSWORD}

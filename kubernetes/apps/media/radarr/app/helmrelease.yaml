@@ -45,7 +45,7 @@ spec:
               RADARR__INSTANCE_NAME: Radarr
               RADARR__PORT: &port 80
               RADARR__LOG_LEVEL: info
-              RADARR__POSTGRES_HOST: &postgres postgres-lb.storage.svc.cluster.local
+              RADARR__POSTGRES_HOST: &postgres postgres-rw.storage.svc.cluster.local
               RADARR__POSTGRES_MAIN_DB: "radarr"
               RADARR__POSTGRES_LOG_DB: "radarr-log"
               RADARR__AUTH__METHOD: "External"
