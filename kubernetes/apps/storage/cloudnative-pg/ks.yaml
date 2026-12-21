@@ -103,10 +103,6 @@ spec:
       kind: Cluster
       name: postgres
       namespace: storage
-    - apiVersion: v1
-      kind: Service
-      name: postgres-lb
-      namespace: storage
     - apiVersion: postgresql.cnpg.io/v1
       kind: ScheduledBackup
       name: postgres

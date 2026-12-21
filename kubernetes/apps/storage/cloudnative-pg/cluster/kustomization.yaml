@@ -5,6 +5,5 @@ resources:
   - ./cluster.yaml
   - ./grafanadashboard.yaml
   - ./objectstore.yaml
-  - ./service.yaml
   - ./scheduledbackup.yaml
   - ./prometheusrule.yaml
