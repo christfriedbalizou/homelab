@@ -48,6 +48,12 @@ spec:
             port: 80
     route:
       main:
+        annotations:
+          gatus.home-operations.com/endpoint: |-
+            url: "https://pgadmin.${SECRET_DOMAIN}/__gatus/${GATUS_AUTHELIA_APIKEY}"
+            conditions:
+              - "[STATUS] != 302"
+              - "[STATUS] < 500"
         hostnames:
           - "pgadmin.${SECRET_DOMAIN}"
         parentRefs:

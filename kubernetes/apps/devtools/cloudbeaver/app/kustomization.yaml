@@ -4,3 +4,4 @@ kind: Kustomization
 namespace: devtools
 resources:
   - ./helmrelease.yaml
+  - ./securitypolicy.yaml

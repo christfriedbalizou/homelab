@@ -28,8 +28,17 @@ spec:
               - :9001
             env:
               TZ: ${TIMEZONE}
-              MINIO_ROOT_USER: ${SECRET_GRAFANA_ADMIN_USER}
-              MINIO_ROOT_PASSWORD: ${SECRET_GRAFANA_ADMIN_PASSWORD}
+              MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+              MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+              MINIO_BROWSER_REDIRECT_URL: "https://minio.${SECRET_DOMAIN}"
+              MINIO_IDENTITY_OPENID_CONFIG_URL: "https://auth.${SECRET_DOMAIN}/.well-known/openid-configuration"
+              MINIO_IDENTITY_OPENID_CLIENT_ID: minio
+              MINIO_IDENTITY_OPENID_CLIENT_SECRET: ${MINIO_OIDC_CLIENT_SECRET}
+              MINIO_IDENTITY_OPENID_DISPLAY_NAME: Authelia
+              MINIO_IDENTITY_OPENID_SCOPES: "openid,profile,email,groups,minio_policy"
+              MINIO_IDENTITY_OPENID_CLAIM_NAME: policy
+              MINIO_IDENTITY_OPENID_CLAIM_USERINFO: "on"
+              MINIO_IDENTITY_OPENID_REDIRECT_URI: "https://minio.${SECRET_DOMAIN}/oauth_callback"
               MINIO_PROMETHEUS_JOB_ID: "scrapeConfig/monitoring/minio"
               MINIO_PROMETHEUS_AUTH_TYPE: "public"
               MINIO_PROMETHEUS_URL: "http://prometheus-operated.monitoring.svc.cluster.local:9090"
@@ -59,9 +68,14 @@ spec:
 
     route:
       main:
+        annotations:
+          gatus.home-operations.com/endpoint: |-
+            url: "https://minio.${SECRET_DOMAIN}/__gatus/${GATUS_AUTHELIA_APIKEY}"
+            conditions:
+              - "[STATUS] != 302"
+              - "[STATUS] < 500"
         hostnames:
           - "minio.${SECRET_DOMAIN}"
-          - "s3.${SECRET_DOMAIN}"
         parentRefs:
           - name: envoy-external
             namespace: networking
@@ -73,13 +87,6 @@ spec:
             backendRefs:
               - identifier: main
                 port: http
-          - matches:
-              - path:
-                  type: PathPrefix
-                  value: /
-            backendRefs:
-              - identifier: main
-                port: s3
     persistence:
       data:
         enabled: true
