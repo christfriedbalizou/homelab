@@ -39,7 +39,7 @@ spec:
               MINIO_IDENTITY_OPENID_CLAIM_NAME: policy
               MINIO_IDENTITY_OPENID_CLAIM_USERINFO: "on"
               MINIO_IDENTITY_OPENID_REDIRECT_URI: "https://minio.${SECRET_DOMAIN}/oauth_callback"
-              MINIO_PROMETHEUS_JOB_ID: "scrapeConfig/monitoring/minio"
+              MINIO_PROMETHEUS_JOB_ID: minio
               MINIO_PROMETHEUS_AUTH_TYPE: "public"
               MINIO_PROMETHEUS_URL: "http://prometheus-operated.monitoring.svc.cluster.local:9090"
             resources:
