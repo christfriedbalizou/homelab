@@ -44,6 +44,12 @@ spec:
             port: 8978
     route:
       main:
+        annotations:
+          gatus.home-operations.com/endpoint: |-
+            url: "https://cloudbeaver.${SECRET_DOMAIN}/__gatus/${GATUS_AUTHELIA_APIKEY}"
+            conditions:
+              - "[STATUS] != 302"
+              - "[STATUS] < 500"
         hostnames:
           - "cloudbeaver.${SECRET_DOMAIN}"
         parentRefs:
