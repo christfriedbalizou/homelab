@@ -117,6 +117,15 @@
       matchPackageNames: ["ghcr.io/siderolabs/kubelet"],
       groupName: "kubernetes",
       minimumGroupSize: 1,
+      separateMinorPatch: true,
+    },
+    {
+      description: "Hold Kubernetes minors on the dashboard until the running Talos release supports them",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["ghcr.io/siderolabs/kubelet"],
+      matchUpdateTypes: ["major", "minor"],
+      automerge: false,
+      dependencyDashboardApproval: true,
     },
     {
       description: "Nextcloud upgrades one major version at a time",
