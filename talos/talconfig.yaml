@@ -47,7 +47,7 @@ nodes:
             - siderolabs/intel-ucode # Intel iGPU
             - siderolabs/mei # Intel iGPU
             - siderolabs/nfsrahead # NFS Performance
-            - siderolabs/nonfree-kmod-nvidia-lts # NVIDIA GPU
+            - siderolabs/nvidia-open-gpu-kernel-modules-lts # NVIDIA GPU
             - siderolabs/nvidia-container-toolkit-lts # NVIDIA GPU
             - siderolabs/thunderbolt # Thunderbolt NICs
     talosImageURL: factory.talos.dev/installer/486226c7c0febd941ee7e3a2b18d6ad3250910d2aee7851658be07f42516ef39

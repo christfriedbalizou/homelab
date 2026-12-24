@@ -30,7 +30,8 @@ spec:
     ccManager:
       enabled: false
     cdi:
-      enabled: false
+      enabled: true
+      nriPluginEnabled: true
     dcgmExporter:
       enabled: true
       repository: nvcr.io/nvidia/k8s
@@ -73,7 +74,8 @@ spec:
     sandboxDevicePlugin:
       enabled: false
     toolkit:
-      enabled: false
+      enabled: true
+      installDir: /var/lib/nvidia
     vfioManager:
       enabled: false
     vgpuDeviceManager:
