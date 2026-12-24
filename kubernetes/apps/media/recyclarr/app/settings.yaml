@@ -3,3 +3,8 @@ server:
   schedule:
     enabled: true
     cron: "@daily"
+resource_providers:
+  - name: homelab-sonarr
+    type: custom-formats
+    path: /custom-formats/sonarr
+    service: sonarr

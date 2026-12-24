@@ -1,0 +1,16 @@
+{
+  "trash_id": "homelab-sonarr-gh0sty",
+  "name": "GH0STY",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "GH0STY",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "value": "\\bGH0STY\\b"
+      }
+    }
+  ]
+}
