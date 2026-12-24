@@ -203,6 +203,17 @@ endpoints:
       - type: discord
         description: "Fewer than 3 NetBird routers are connected."
 
+  - name: k8s-3 GPU
+    group: Cluster
+    url: http://kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090/api/v1/query?query=max(kube_node_status_allocatable%7Bnode%3D%22k8s-3%22%2Cresource%3D%22nvidia_com_gpu%22%7D)
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY].data.result[0].value[1] >= 2"
+    alerts:
+      - type: discord
+        description: "k8s-3 has no allocatable nvidia.com/gpu; Jellyfin cannot restart."
+
   - name: Cloudflared
     group: Monitoring
     url: http://cloudflared.networking.svc.cluster.local:8080/ready

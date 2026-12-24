@@ -76,6 +76,10 @@ spec:
     toolkit:
       enabled: true
       installDir: /var/lib/nvidia
+      repository: nvcr.io/nvidia/k8s
+      image: container-toolkit
+      version: v1.20.3@sha256:468eab5c31e3ba0b3dbc16f194dd76da99289e1586b4e78a0fbad27ee52bfb5e
+      imagePullPolicy: IfNotPresent
     vfioManager:
       enabled: false
     vgpuDeviceManager:

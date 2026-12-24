@@ -69,6 +69,13 @@ spec:
             port: 8096
     route:
       app:
+        annotations:
+          gatus.home-operations.com/endpoint: |-
+            conditions:
+              - "[STATUS] == 299"
+            alerts:
+              - type: discord
+                description: "Jellyfin is not answering."
         hostnames:
           - "jellyfin.${SECRET_DOMAIN}"
         parentRefs:
