@@ -35,29 +35,17 @@ nodes:
       secureboot: {{ (true if item.secureboot else false) | string | lower }}
     schematic:
       customization:
-        extraKernelArgs:
-          - -init_on_alloc # Less security, faster puter
-          - -init_on_free # Less security, faster puter
-          - -selinux # Less security, faster puter
-          - apparmor=0 # Less security, faster puter
-          - i915.enable_guc=3 # Meteor Lake CPU & Intel iGPU
-          - init_on_alloc=0 # Less security, faster puter
-          - init_on_free=0 # Less security, faster puter
-          - intel_iommu=on # PCI Passthrough
-          - iommu=pt # PCI Passthrough
-          - mitigations=off # Less security, faster puter
-          - security=none # Less security, faster puter
-          - sysctl.kernel.kexec_load_disabled=1 # Meteor Lake CPU & Intel iGPU
-          - talos.auditd.disabled=1 # Less security, faster puter
         systemExtensions:
           officialExtensions:
+            #% if not item.nvidia_gpu | default(false, true) %#
             - siderolabs/gasket-driver # Coral TPU
+            #% endif %#
             - siderolabs/i915 # Intel iGPU
             - siderolabs/intel-ucode # Intel iGPU
             - siderolabs/mei # Intel iGPU
             - siderolabs/nfsrahead # NFS Performance
             #% if item.nvidia_gpu | default(false, true) %#
-            - siderolabs/nvidia-open-gpu-kernel-modules-lts # NVIDIA GPU
+            - siderolabs/nonfree-kmod-nvidia-lts # NVIDIA GPU
             - siderolabs/nvidia-container-toolkit-lts # NVIDIA GPU
             #% endif %#
             - siderolabs/thunderbolt # Thunderbolt NICs
