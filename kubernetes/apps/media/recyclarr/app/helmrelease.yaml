@@ -113,6 +113,9 @@ spec:
         globalMounts:
           - path: /config
             readOnly: true
+          - path: /custom-formats/sonarr/gh0sty.json
+            subPath: gh0sty.json
+            readOnly: true
       state:
         existingClaim: recyclarr-openebs
         globalMounts:

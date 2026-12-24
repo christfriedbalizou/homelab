@@ -11,6 +11,7 @@ configMapGenerator:
     files:
       - recyclarr.yml=./recyclarr.yaml
       - settings.yml=./settings.yaml
+      - gh0sty.json=./custom-formats/gh0sty.json
 generatorOptions:
   disableNameSuffixHash: true
   annotations:

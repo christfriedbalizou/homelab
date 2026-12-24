@@ -278,6 +278,22 @@ sonarr:
             score: -10000
           - name: WEB 2160p - French
             score: -10000
+      - trash_ids:
+          - homelab-sonarr-gh0sty # GH0STY
+        score: -10000
+        assign_scores_to:
+          - name: FR-MULTi-VO-WEB-1080p
+          - name: FR-MULTi-VO-WEB-2160p
+          - name: WEB 1080p
+          - name: WEB 1080p - French
+          - name: WEB 2160p
+          - name: WEB 2160p - French
+          - name: WEB-1080p
+          - name: WEB-2160p
+          - name: FR-ANIME-VOSTFR
+          - name: Remux 1080p - Anime
+          - name: Remux 1080p - VOSTFR Anime
+          - name: Remux-1080p - Anime
 
 radarr:
   standard:
