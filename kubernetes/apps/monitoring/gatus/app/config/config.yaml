@@ -209,7 +209,7 @@ endpoints:
     interval: 1m
     conditions:
       - "[STATUS] == 200"
-      - "[BODY].data.result[0].value[1] >= 2"
+      - "[BODY].data.result[0].value[1] >= 1"
     alerts:
       - type: discord
         description: "k8s-3 has no allocatable nvidia.com/gpu; Jellyfin cannot restart."
