@@ -147,6 +147,14 @@
       overridePackageName: "nvcr.io/nvidia/cloud-native/k8s-driver-manager",
     },
     {
+      description: "Resolve NVIDIA container toolkit image and review it before merge; it runs privileged",
+      matchFileNames: ["kubernetes/apps/kube-system/device-plugin/nvidia/app/helmrelease.yaml"],
+      matchDatasources: ["docker"],
+      matchPackageNames: ["container-toolkit"],
+      overridePackageName: "nvcr.io/nvidia/k8s/container-toolkit",
+      automerge: false,
+    },
+    {
       description: "Review NVIDIA GPU Operator chart and controller images together",
       matchDatasources: ["docker"],
       matchPackageNames: [
