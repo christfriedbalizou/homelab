@@ -22,7 +22,6 @@ spec:
     controllers:
       jellyfin:
         pod:
-          runtimeClassName: nvidia
           securityContext:
             runAsNonRoot: true
             runAsUser: 568
