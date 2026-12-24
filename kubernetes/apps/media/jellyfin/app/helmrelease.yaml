@@ -71,8 +71,6 @@ spec:
       app:
         annotations:
           gatus.home-operations.com/endpoint: |-
-            conditions:
-              - "[STATUS] == 299"
             alerts:
               - type: discord
                 description: "Jellyfin is not answering."
