@@ -38,6 +38,7 @@ spec:
               repository: jellyfin/jellyfin
               tag: 10.11.11@sha256:aefb67e6a7ff1debdd154a78a7bbb780fd0c873d8639210a7f6a2016ad2b35db
             env:
+              TZ: ${TIMEZONE}
               JELLYFIN_PublishedServerUrl: https://jellyfin.${SECRET_DOMAIN}
               NVIDIA_VISIBLE_DEVICES: all
               NVIDIA_DRIVER_CAPABILITIES: compute,video,utility
