@@ -38,7 +38,7 @@ spec:
           02-render-config:
             image: &serverImage
               repository: netbirdio/netbird-server
-              tag: 0.86.0@sha256:b79f759fa7043cd7e8397468299e68413a04b6f784096a290d35cc08e63bdb14
+              tag: 0.86.1@sha256:f120af4a588bd4e7eb7531af9a92c510b8e98f18eda168bbf3d01e2818186479
             command:
               - sh
               - -c
