@@ -60,7 +60,7 @@ spec:
           api:
             image: &image
               repository: ghcr.io/firecrawl/firecrawl
-              tag: latest@sha256:689382f0d0b218e398928647e190baf29b86b227ed42ff2023ee08cfa5b13fc4
+              tag: latest@sha256:199a553e875e8f351030bc1f677c7253dc4be0d0c6970b56c1722f1322d046da
             command:
               - node
               - /app/dist/src/main.js
