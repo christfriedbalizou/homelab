@@ -21,20 +21,6 @@ spec:
           namespace: networking
       hostnames:
         - "kromgo.${SECRET_DOMAIN}"
-      additionalRules:
-        - matches:
-            - path:
-                type: PathPrefix
-                value: "/__kromgo/${KROMGO_AUTHELIA_APIKEY}/"
-          filters:
-            - type: URLRewrite
-              urlRewrite:
-                path:
-                  type: ReplacePrefixMatch
-                  replacePrefixMatch: /badges/
-          backendRefs:
-            - name: kromgo
-              port: 8080
     resources:
       requests:
         cpu: 10m

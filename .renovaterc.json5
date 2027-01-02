@@ -43,6 +43,12 @@
   },
   packageRules: [
     {
+      description: "Review the kromgo badge job image before merge; it holds a GitHub App key",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["cgr.dev/chainguard/python"],
+      automerge: false,
+    },
+    {
       description: "Review the VPN gateway image before merge",
       matchDatasources: ["docker"],
       matchPackageNames: ["ghcr.io/angelnu/pod-gateway"],
