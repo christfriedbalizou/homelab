@@ -45,7 +45,7 @@ spec:
           gateway-init:
             image: &podGateway
               repository: ghcr.io/angelnu/pod-gateway
-              tag: dev@sha256:a86749b89125680efac302ae415e92944af81d3da8da6883d997bebdafa07644
+              tag: dev@sha256:847560cd9c2f5be20b305461c59f5f9438acad31089253087a6971d4ae20db4b
             command:
               - /bin/bash
               - -c
